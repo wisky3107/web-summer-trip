@@ -124,10 +124,3 @@ export const roadRisks: Risk[] = [
     mitigation: "Mang kem chống nắng, nước, nón, áo khoác mỏng và tất dài cho bé.",
   },
 ];
-
-export const checklistSummary = [
-  "Xe: lốp, phanh, dầu, nước làm mát, ePass và tiền BOT.",
-  "Bé: thuốc say xe theo tư vấn bác sĩ, khăn ướt, snack, nước, áo mưa.",
-  "Đặt trước: khách sạn gần Ninh Chữ, chỗ ở Đà Lạt có sân, slot ZooDoo, tour Vĩnh Hy nếu đi.",
-  "Trước ngày lên đèo: kiểm tra thời tiết QL27/đèo Ngoạn Mục và QL20/đèo Bảo Lộc.",
-] as const;

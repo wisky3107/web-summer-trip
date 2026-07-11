@@ -1,7 +1,7 @@
+import { TripChecklist } from "@/features/checklist/TripChecklist";
 import { TripMap } from "@/features/map/TripMap";
 import { PlacesHotelsBrowser } from "@/features/places/PlacesHotelsBrowser";
 import {
-  checklistSummary,
   itinerary,
   roadRisks,
   routeOverview,
@@ -95,27 +95,19 @@ export default function Home() {
       <PlacesHotelsBrowser />
 
       <section className={sectionStyle}>
-        <SectionHeading kicker="Rủi ro + checklist" title="Những thứ cần kiểm trước khi đi" />
-        <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="grid gap-3">
-            {roadRisks.map((risk) => (
-              <article key={risk.title} className="rounded-2xl bg-rose-50 p-4">
-                <p className="text-xs font-black uppercase tracking-[0.16em] text-rose-700">{risk.level}</p>
-                <h3 className="mt-1 font-black text-slate-950">{risk.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-700">{risk.mitigation}</p>
-              </article>
-            ))}
-          </div>
-          <ul className="grid gap-3 rounded-2xl bg-emerald-50 p-4 text-sm leading-6 text-slate-700">
-            {checklistSummary.map((item) => (
-              <li key={item} className="flex gap-3">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+        <SectionHeading kicker="Rủi ro đường" title="Những thứ cần kiểm trước khi lái" />
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {roadRisks.map((risk) => (
+            <article key={risk.title} className="rounded-2xl bg-rose-50 p-4">
+              <p className="text-xs font-black uppercase tracking-[0.16em] text-rose-700">{risk.level}</p>
+              <h3 className="mt-1 font-black text-slate-950">{risk.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-700">{risk.mitigation}</p>
+            </article>
+          ))}
         </div>
       </section>
+
+      <TripChecklist />
     </main>
   );
 }

@@ -12,9 +12,8 @@
 
 | Priority | Task | Why next? | Depends on |
 |----------|------|-----------|------------|
-| 1 | Port checklist with localStorage | Prep checklist UX | Home page |
-| 2 | Link itinerary IDs → place/hotel anchors | Cross-nav like legacy HTML | Places browser |
-| 3 | Add Vitest + Playwright smoke test for `/` | Locked testing stack | Core page stable |
+| 1 | Link itinerary IDs → place/hotel anchors | Cross-nav like legacy HTML | Places browser |
+| 2 | Add Vitest + Playwright smoke test for `/` | Locked testing stack | Core page stable |
 
 ## Done
 
@@ -23,4 +22,5 @@
 | 1 | 2026-07-11 | `/setup-project` + Slice 1 Next.js trip home | `cc72276` |
 | 2 | 2026-07-11 | Slice 2: places/hotels tabs + filters | `0534a3d` |
 | 3 | 2026-07-11 | Slice 3: place-image API + card media | `2dade63` |
-| 4 | 2026-07-11 | Slice 4: Leaflet day map + toggles | _(uncommitted)_ |
+| 4 | 2026-07-11 | Slice 4: Leaflet day map + toggles | `cdbfd40` |
+| 5 | 2026-07-12 | Slice 5: checklist + localStorage | _(uncommitted)_ |

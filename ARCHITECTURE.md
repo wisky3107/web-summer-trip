@@ -24,7 +24,9 @@ shared       → (nothing)
 | placeCoords | shared | Lat/lng + image/embed URL helpers | `coordsById`, `placeImageApiUrl` | — |
 | placeImage | services | Google Places photo proxy (API key server-only) | `GET /api/place-image` | — |
 | TripMap | features | Leaflet day map + point toggles (CDN) | `TripMap` | shared |
+| TripChecklist | features | Prep checklist with localStorage | `TripChecklist` | shared |
 | routeData | shared | Day routes, waypoints, point lookup | `dayRoutes`, `getRoutePoint` | catalog, placeCoords |
+| checklistData | shared | Checklist groups + storage key helper | `checklistGroups` | — |
 
 ## Cross-module communication
 
