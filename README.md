@@ -23,7 +23,7 @@ Mở [http://localhost:3000](http://localhost:3000).
 
 ## Ảnh Google Maps (tùy chọn)
 
-Trên Vercel, thêm `GOOGLE_MAPS_API_KEY` và bật Places API + Maps Static API. Endpoint hiện tại: `api/place-image.js` (sẽ port sang Next.js route handler).
+Trên Vercel, thêm `GOOGLE_MAPS_API_KEY` và bật Places API + Maps Static API. Endpoint: `GET /api/place-image` (`src/app/api/place-image/route.ts`).
 
 ## Agent workflow
 

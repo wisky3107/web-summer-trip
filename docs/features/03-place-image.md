@@ -26,4 +26,4 @@ Server-side proxy for **Place Photo** images from Google Places (with Static Map
 
 ## Legacy
 
-`api/place-image.js` remains for the old static Vercel HTML until that surface is retired.
+Former Vercel serverless handler lives at `legacy/api/place-image.js` (kept for the old static HTML). Production uses only the Next.js route — a root `/api` file would collide with App Router on deploy.
