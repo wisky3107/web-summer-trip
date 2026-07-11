@@ -16,10 +16,10 @@ shared       → (nothing)
 
 | Module | Layer | Responsibility | Public API (methods/exports) | May depend on |
 |--------|-------|----------------|------------------------------|---------------|
-| TripPlanPage | pages | Main trip planner route (`/`) | `src/app/page.tsx` | shared |
-| tripData | shared | Static trip content + types for Slice 1 | `routeOverview`, `itinerary`, `placeSummaries`, … | — |
-| TripDayList | features | _(planned)_ Day tabs / day selection UI | `TripDayList` | shared |
-| PlaceCard | features | _(planned)_ Place/hotel cards + filters | `PlaceCard` | services, shared |
+| TripPlanPage | pages | Main trip planner route (`/`) | `src/app/page.tsx` | features, shared |
+| PlacesHotelsBrowser | features | Tabs + filters for places/hotels | `PlacesHotelsBrowser` | shared |
+| tripData | shared | Static overview content (route, weather, itinerary, risks) | `routeOverview`, `itinerary`, … | — |
+| catalog | shared | Full Place/Hotel catalog + Maps link helpers | `places`, `hotels`, `googleMapsUrl` | — |
 | TripMap | features | _(planned)_ Leaflet map by day | `TripMap` | shared |
 | placeImage | services | _(planned)_ Google Places photo proxy | `GET /api/place-image` | shared |
 

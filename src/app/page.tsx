@@ -1,7 +1,7 @@
+import { PlacesHotelsBrowser } from "@/features/places/PlacesHotelsBrowser";
 import {
   checklistSummary,
   itinerary,
-  placeSummaries,
   roadRisks,
   routeOverview,
   verificationHighlights,
@@ -89,21 +89,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={sectionStyle}>
-        <SectionHeading kicker="Điểm chính + dự phòng" title="Chọn ít, có đường lui" />
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          {placeSummaries.map((place) => (
-            <article key={place.name} className="rounded-2xl border border-slate-100 bg-white p-4">
-              <div className="flex flex-wrap gap-2 text-xs font-bold uppercase tracking-[0.14em]">
-                <span className="rounded-full bg-emerald-50 px-3 py-1 text-emerald-700">{place.area}</span>
-                <span className="rounded-full bg-amber-50 px-3 py-1 text-amber-700">{place.role}</span>
-              </div>
-              <h3 className="mt-3 text-lg font-black text-slate-950">{place.name}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{place.summary}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <PlacesHotelsBrowser />
 
       <section className={sectionStyle}>
         <SectionHeading kicker="Rủi ro + checklist" title="Những thứ cần kiểm trước khi đi" />

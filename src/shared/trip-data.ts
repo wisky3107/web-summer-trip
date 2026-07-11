@@ -18,13 +18,6 @@ export type ItineraryDay = {
   evening: string;
 };
 
-export type PlaceSummary = {
-  name: string;
-  area: "Phan Rang" | "Đà Lạt";
-  role: "Ưu tiên" | "Dự phòng" | "Khách sạn";
-  summary: string;
-};
-
 export type Risk = {
   title: string;
   level: "Rất cao" | "Cao" | "Trung bình";
@@ -106,45 +99,6 @@ export const itinerary: ItineraryDay[] = [
     morning: "Xuất phát sáng, không đi đèo Bảo Lộc khi tối.",
     noon: "Ăn ở Bảo Lộc hoặc Madagui.",
     evening: "Về nhà, giữ lịch nhẹ vì bé đã mệt tích lũy.",
-  },
-];
-
-export const placeSummaries: PlaceSummary[] = [
-  {
-    name: "Biển Ninh Chữ",
-    area: "Phan Rang",
-    role: "Ưu tiên",
-    summary: "Sóng êm, gần trung tâm, hợp tắm sáng hoặc chiều mát.",
-  },
-  {
-    name: "Đồng cừu An Hòa + vườn nho Thái An",
-    area: "Phan Rang",
-    role: "Ưu tiên",
-    summary: "Trải nghiệm ngắn, dễ hiểu với bé 4 tuổi; cần tránh nắng gắt.",
-  },
-  {
-    name: "Vịnh Vĩnh Hy",
-    area: "Phan Rang",
-    role: "Ưu tiên",
-    summary: "Đi tàu đáy kính nếu biển êm; hỏi giá và tình hình sóng trước.",
-  },
-  {
-    name: "Dalat Wonderland / C'KidZone",
-    area: "Đà Lạt",
-    role: "Dự phòng",
-    summary: "Phương án trong nhà khi mưa chiều hoặc bé đã mệt.",
-  },
-  {
-    name: "Hoàn Mỹ hoặc TTC Resort Ninh Chữ",
-    area: "Phan Rang",
-    role: "Khách sạn",
-    summary: "Gần biển; Hoàn Mỹ yên hơn, TTC hợp nếu bé thích hồ bơi/công viên nước.",
-  },
-  {
-    name: "Saphir, Dalat Wonder hoặc Mơ Stay",
-    area: "Đà Lạt",
-    role: "Khách sạn",
-    summary: "Ưu tiên chỗ có sân/khoảng chơi; Saphir cân bằng, Wonder mạnh khi mưa.",
   },
 ];
 

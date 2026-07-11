@@ -4,8 +4,8 @@
 
 ## Current session/task
 
-- **Goal (one line):** Slice 1 done — Next.js home with core trip content (content-first).
-- **Success criterion (verifiable):** `pnpm build` passes; `/` shows trip planner sections.
+- **Goal (one line):** Slice 2 done — places/hotels browser with filters on `/`.
+- **Success criterion (verifiable):** Tabs + filters work; `pnpm build` passes.
 
 ## IN-SCOPE — only these files/areas may be edited
 
