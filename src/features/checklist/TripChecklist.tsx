@@ -66,7 +66,7 @@ export function TripChecklist() {
   return (
     <section
       id="checklist"
-      className="rounded-[2rem] border border-white/70 bg-white/85 p-5 shadow-sm shadow-slate-200/80 backdrop-blur"
+      className="scroll-mt-16 rounded-[2rem] border border-white/70 bg-white/85 p-5 shadow-sm shadow-slate-200/80 backdrop-blur"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>

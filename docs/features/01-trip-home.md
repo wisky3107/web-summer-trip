@@ -7,7 +7,7 @@ Single public page at `/` showing the family trip plan: hero, route overview, Ju
 ## User-facing behavior
 
 1. Open `/`.
-2. Scroll mobile-first sections in Vietnamese.
+2. Scroll mobile-first sections in Vietnamese, or use the sticky **section nav** below the hero to jump to Trạng thái, Cung đường, Bản đồ, Lịch trình, Địa điểm, Checklist, etc.
 3. Read day blocks and priority/backup summaries (no filters yet — Slice 2).
 
 ## Entry points
@@ -20,6 +20,7 @@ Single public page at `/` showing the family trip plan: hero, route overview, Ju
 | File | Role |
 |------|------|
 | `src/app/page.tsx` | Page composition |
+| `src/features/nav/TripSectionNav.tsx` | Sticky anchor nav for quick section jumps |
 | `src/shared/trip-data.ts` | Typed static content |
 | `src/app/globals.css` | Tailwind import + page atmosphere |
 

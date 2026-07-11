@@ -75,7 +75,7 @@ export function PlacesHotelsBrowser() {
   );
 
   return (
-    <section className={sectionStyle} id="places-hotels">
+    <section className={`${sectionStyle} scroll-mt-16`} id="places-hotels">
       <div>
         <p className="text-sm font-black uppercase tracking-[0.2em] text-sky-700">
           Địa điểm & khách sạn

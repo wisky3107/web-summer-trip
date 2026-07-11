@@ -1,6 +1,7 @@
 import { TripChecklist } from "@/features/checklist/TripChecklist";
 import { LinkedItineraryText } from "@/features/itinerary/LinkedItineraryText";
 import { TripMap } from "@/features/map/TripMap";
+import { TripSectionNav } from "@/features/nav/TripSectionNav";
 import { PlacesHotelsBrowser } from "@/features/places/PlacesHotelsBrowser";
 import { TripStatusPanel } from "@/features/status/TripStatusPanel";
 import {
@@ -33,9 +34,11 @@ export default function Home() {
         </div>
       </section>
 
+      <TripSectionNav />
+
       <TripStatusPanel />
 
-      <section className={sectionStyle}>
+      <section id="route" className={`${sectionStyle} scroll-mt-16`}>
         <SectionHeading kicker="Cung đường" title="Tam giác TP.HCM → Phan Rang → Đà Lạt → TP.HCM" />
         <div className="mt-4 grid gap-3">
           {routeOverview.map((leg) => (
@@ -52,7 +55,7 @@ export default function Home() {
 
       <TripMap />
 
-      <section className="grid gap-4 md:grid-cols-2">
+      <section id="weather" className="grid scroll-mt-16 gap-4 md:grid-cols-2">
         {weatherCards.map((card) => (
           <article key={card.place} className={sectionStyle}>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-600">Thời tiết tháng 7</p>
@@ -77,7 +80,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={sectionStyle}>
+      <section id="itinerary" className={`${sectionStyle} scroll-mt-16`}>
         <SectionHeading kicker="Lịch trình" title="5 ngày 4 đêm, ít chạy điểm" />
         <div className="mt-5 grid gap-4">
           {itinerary.map((day) => (
@@ -98,7 +101,7 @@ export default function Home() {
 
       <PlacesHotelsBrowser />
 
-      <section className={sectionStyle}>
+      <section id="risks" className={`${sectionStyle} scroll-mt-16`}>
         <SectionHeading kicker="Rủi ro đường" title="Những thứ cần kiểm trước khi lái" />
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {roadRisks.map((risk) => (

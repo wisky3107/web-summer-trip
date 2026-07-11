@@ -236,7 +236,10 @@ export function TripMap() {
   }
 
   return (
-    <section className="rounded-[2rem] border border-white/70 bg-white/85 p-5 shadow-sm shadow-slate-200/80 backdrop-blur">
+    <section
+      id="trip-map"
+      className="scroll-mt-16 rounded-[2rem] border border-white/70 bg-white/85 p-5 shadow-sm shadow-slate-200/80 backdrop-blur"
+    >
       <div>
         <p className="text-sm font-black uppercase tracking-[0.2em] text-sky-700">
           Bản đồ lịch trình

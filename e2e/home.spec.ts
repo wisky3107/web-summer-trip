@@ -14,6 +14,17 @@ test("home page shows core trip sections", async ({ page }) => {
   await expect(page.getByText("Checklist trước khi đi")).toBeVisible();
 });
 
+test("section nav jumps to itinerary", async ({ page }) => {
+  await page.goto("/");
+
+  const nav = page.getByRole("navigation", { name: "Mục nhanh trên trang" });
+  await expect(nav.getByRole("link", { name: "Lịch trình" })).toBeVisible();
+
+  await nav.getByRole("link", { name: "Lịch trình" }).click();
+  await expect(page.locator("#itinerary")).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "5 ngày 4 đêm, ít chạy điểm" })).toBeVisible();
+});
+
 test("itinerary place id jumps to place card", async ({ page }) => {
   await page.goto("/");
 

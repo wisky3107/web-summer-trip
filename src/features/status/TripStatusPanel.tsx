@@ -82,7 +82,10 @@ export function TripStatusPanel() {
   }
 
   return (
-    <section className={`${sectionStyle} border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 to-sky-50/80`}>
+    <section
+      id="trip-status"
+      className={`${sectionStyle} scroll-mt-16 border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 to-sky-50/80`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.2em] text-emerald-700">
