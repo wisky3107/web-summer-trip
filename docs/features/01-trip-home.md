@@ -22,7 +22,8 @@ Single public page at `/` showing the family trip plan: hero, route overview, Ju
 | `src/app/page.tsx` | Page composition |
 | `src/features/nav/TripSectionNav.tsx` | Sticky anchor nav for quick section jumps |
 | `src/shared/trip-data.ts` | Typed static content |
-| `src/app/globals.css` | Tailwind import + page atmosphere |
+| `src/app/globals.css` | Coastal journal tokens (`.trip-section`, `.trip-hero`, Fraunces/Source Sans vars) |
+| `src/app/layout.tsx` | Google fonts (Fraunces + Source Sans 3, Vietnamese subset) |
 
 ## Data ownership
 

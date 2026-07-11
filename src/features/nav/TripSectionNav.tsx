@@ -16,7 +16,7 @@ const SECTIONS = [
 type SectionId = (typeof SECTIONS)[number]["id"];
 
 const linkBase =
-  "inline-flex shrink-0 items-center rounded-full px-3.5 py-2 text-sm font-semibold transition-colors";
+  "inline-flex shrink-0 items-center rounded-md border px-3.5 py-2 text-sm font-semibold transition-[color,background-color,border-color]";
 
 export function TripSectionNav() {
   const [activeId, setActiveId] = useState<SectionId>("trip-status");
@@ -47,7 +47,7 @@ export function TripSectionNav() {
   return (
     <nav
       aria-label="Mục nhanh trên trang"
-      className="sticky top-0 z-40 -mx-4 border-b border-slate-200/80 bg-white/90 px-4 py-2.5 shadow-sm shadow-slate-200/60 backdrop-blur-md sm:-mx-6 sm:px-6"
+      className="sticky top-0 z-40 -mx-4 border-b border-[var(--color-line)] bg-[var(--color-paper-card)] px-4 py-2.5 shadow-[0_4px_12px_rgba(28,46,42,0.04)] sm:-mx-6 sm:px-6"
     >
       <ul className="flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {SECTIONS.map(({ id, label }) => {
@@ -59,8 +59,8 @@ export function TripSectionNav() {
                 aria-current={active ? "true" : undefined}
                 className={`${linkBase} ${
                   active
-                    ? "bg-sky-600 text-white shadow-sm shadow-sky-600/25"
-                    : "bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-sky-800"
+                    ? "border-[var(--color-ocean-deep)] bg-[var(--color-ocean-deep)] text-white"
+                    : "border-[var(--color-line-soft)] bg-white text-[var(--color-ink-muted)] hover:border-[#cfe8f8] hover:bg-[#eef8fd] hover:text-[var(--color-ocean-deep)]"
                 }`}
               >
                 {label}

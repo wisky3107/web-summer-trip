@@ -24,11 +24,8 @@ import { buildNextStopGoogleSuggest, googleSuggestLabel } from "@/shared/google-
 import { getTrafficResourcesForDrive } from "@/shared/traffic-resources";
 import type { ScheduleStop } from "@/shared/trip-schedule";
 
-const sectionStyle =
-  "rounded-[2rem] border border-white/70 bg-white/85 p-5 shadow-sm shadow-slate-200/80 backdrop-blur";
-
 const shiftButtonClass =
-  "rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:border-emerald-300 hover:bg-emerald-50";
+  "rounded-md border border-[var(--color-line)] bg-white px-3 py-2 text-sm font-semibold text-[var(--color-ink)] hover:border-[#c5dfd0] hover:bg-[#f6fbf8]";
 
 export function TripStatusPanel() {
   const offsetMinutes = useSyncExternalStore(
@@ -82,35 +79,32 @@ export function TripStatusPanel() {
   }
 
   return (
-    <section
-      id="trip-status"
-      className={`${sectionStyle} scroll-mt-16 border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 to-sky-50/80`}
-    >
+    <section id="trip-status" className="trip-section trip-section--status">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-black uppercase tracking-[0.2em] text-emerald-700">
+          <p className="trip-kicker text-[var(--color-forest-deep)]">
             Trạng thái chuyến đi · 20/07/2026
           </p>
-          <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
-            {statusHeadline(status)}
-          </h2>
+          <h2 className="trip-heading">{statusHeadline(status)}</h2>
           {offsetMinutes !== 0 && (
             <p className="mt-1 text-sm font-semibold text-amber-700">
               {formatOffsetLabel(offsetMinutes)} so với kế hoạch
             </p>
           )}
         </div>
-        <span className="rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+        <span className="rounded-md border border-[var(--color-forest-deep)] bg-[var(--color-forest-deep)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
           {phaseBadge}
         </span>
       </div>
 
       {status.phase !== "after" && status.next && status.msUntilNext != null && (
-        <div className="mt-5 rounded-2xl border border-emerald-100 bg-white/80 p-4">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-sky-700">
+        <div className="trip-inset-card mt-5">
+          <p className="trip-kicker text-[var(--color-ocean-deep)]">
             Địa điểm tiếp theo
           </p>
-          <p className="mt-2 text-lg font-black text-slate-950">{status.next.title}</p>
+          <p className="mt-2 font-display text-lg font-semibold text-[var(--color-ink)]">
+            {status.next.title}
+          </p>
           {status.next.placeId && (
             <p className="mt-1 text-sm text-slate-600">
               Mã:{" "}
@@ -122,7 +116,7 @@ export function TripStatusPanel() {
               </a>
             </p>
           )}
-          <p className="mt-3 text-3xl font-black tabular-nums text-emerald-700">
+          <p className="mt-3 font-display text-3xl font-semibold tabular-nums text-[var(--color-forest-deep)]">
             {formatDuration(status.msUntilNext)}
           </p>
           <p className="text-sm text-slate-600">còn nữa là tới</p>
@@ -139,8 +133,8 @@ export function TripStatusPanel() {
       )}
 
       {status.current && status.phase === "during" && (
-        <div className="mt-4 rounded-2xl border border-white/80 bg-white/60 px-4 py-3 text-sm leading-6 text-slate-700">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-emerald-700">
+        <div className="trip-inset-card mt-4 text-sm leading-6 text-[var(--color-ink-muted)]">
+          <p className="trip-kicker text-[var(--color-forest-deep)]">
             Địa điểm hiện tại
           </p>
           <p className="mt-2">
@@ -204,8 +198,8 @@ export function TripStatusPanel() {
         </div>
       )}
 
-      <details className="mt-5 rounded-2xl border border-slate-200 bg-white/70 p-4">
-        <summary className="cursor-pointer text-sm font-black text-slate-950">
+      <details className="trip-inset-card mt-5">
+        <summary className="cursor-pointer text-sm font-bold text-[var(--color-ink)]">
           Chỉnh giờ thực tế (trễ / sớm hơn lịch)
         </summary>
         <div className="mt-4 space-y-4">

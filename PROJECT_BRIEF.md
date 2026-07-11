@@ -22,8 +22,9 @@ Warm, calm, trustworthy — like a well-organized travel notebook. Easy to scan 
 
 ## 5. Visual / brand style (if any)
 
-- Colors: ocean blue `#0ea5e9`, forest green `#059669`, sun amber `#f59e0b`
-- Typography: system UI stack (Segoe UI / system-ui)
+- Colors: ocean blue `#0ea5e9`, forest green `#059669`, sun amber `#f59e0b`, warm paper `#faf7f2`
+- Typography: **Fraunces** (display headings) + **Source Sans 3** (body) via `next/font` — not Inter/system-default
+- Feel: coastal travel journal — light paper background, photo/map-led, left-accent bars; avoid dark gradient heroes, glass blur, and uniform pill cards
 - Map: Leaflet with place markers
 - Existing reference: `phan-rang-da-lat-trip-plan.html` (inline CSS to migrate to Tailwind)
 
