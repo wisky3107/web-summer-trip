@@ -7,3 +7,4 @@ Discovery map for agent scope. Read this first, then the linked feature doc.
 | [00-project-overview.md](./00-project-overview.md) | Project purpose & layers | — | `PROJECT_BRIEF.md`, `ARCHITECTURE.md` |
 | [01-trip-home.md](./01-trip-home.md) | Trip planner home (Slice 1) | `/` | `src/app/page.tsx`, `src/shared/trip-data.ts` |
 | [02-places-hotels.md](./02-places-hotels.md) | Places/hotels tabs + filters | `/#places-hotels` | `src/features/places/PlacesHotelsBrowser.tsx`, `src/shared/catalog.ts` |
+| [03-place-image.md](./03-place-image.md) | Google Places photo proxy | `/api/place-image` | `src/app/api/place-image/route.ts`, `PlaceMedia.tsx` |

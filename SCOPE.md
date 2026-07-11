@@ -4,8 +4,8 @@
 
 ## Current session/task
 
-- **Goal (one line):** Slice 2 done — places/hotels browser with filters on `/`.
-- **Success criterion (verifiable):** Tabs + filters work; `pnpm build` passes.
+- **Goal (one line):** Slice 3 done — `/api/place-image` + card media with embed fallback.
+- **Success criterion (verifiable):** API returns 404 without key; cards show media; `pnpm build` passes.
 
 ## IN-SCOPE — only these files/areas may be edited
 

@@ -18,10 +18,12 @@ shared       → (nothing)
 |--------|-------|----------------|------------------------------|---------------|
 | TripPlanPage | pages | Main trip planner route (`/`) | `src/app/page.tsx` | features, shared |
 | PlacesHotelsBrowser | features | Tabs + filters for places/hotels | `PlacesHotelsBrowser` | shared |
+| PlaceMedia | features | Card media: Places photo API or Maps embed fallback | `PlaceMedia` | shared |
 | tripData | shared | Static overview content (route, weather, itinerary, risks) | `routeOverview`, `itinerary`, … | — |
 | catalog | shared | Full Place/Hotel catalog + Maps link helpers | `places`, `hotels`, `googleMapsUrl` | — |
+| placeCoords | shared | Lat/lng + image/embed URL helpers | `coordsById`, `placeImageApiUrl` | — |
+| placeImage | services | Google Places photo proxy (API key server-only) | `GET /api/place-image` | — |
 | TripMap | features | _(planned)_ Leaflet map by day | `TripMap` | shared |
-| placeImage | services | _(planned)_ Google Places photo proxy | `GET /api/place-image` | shared |
 
 ## Cross-module communication
 

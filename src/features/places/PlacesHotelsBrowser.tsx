@@ -13,6 +13,8 @@ import {
   type PriorityType,
   type Region,
 } from "@/shared/catalog";
+import { coordsById } from "@/shared/place-coords";
+import { PlaceMedia } from "./PlaceMedia";
 
 type Tab = "places" | "hotels";
 type Filter = "all" | PriorityType | Region;
@@ -151,6 +153,12 @@ function PlaceCard({ place }: { place: Place }) {
       id={`place-${place.id}`}
       className="scroll-mt-24 rounded-3xl border border-slate-100 bg-white p-4 shadow-sm"
     >
+      <PlaceMedia
+        id={place.id}
+        name={place.name}
+        query={place.query}
+        coords={coordsById[place.id]}
+      />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-lg font-black text-slate-950">
@@ -174,6 +182,12 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
       id={`hotel-${hotel.id}`}
       className="scroll-mt-24 rounded-3xl border border-slate-100 bg-white p-4 shadow-sm"
     >
+      <PlaceMedia
+        id={hotel.id}
+        name={hotel.name}
+        query={hotel.query}
+        coords={coordsById[hotel.id]}
+      />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-lg font-black text-slate-950">

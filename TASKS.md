@@ -12,15 +12,15 @@
 
 | Priority | Task | Why next? | Depends on |
 |----------|------|-----------|------------|
-| 1 | Port `api/place-image` to Next.js route handler | Place photos on cards | Catalog |
-| 2 | Port Leaflet day map + point toggles | Route visualization | Catalog coords (add next) |
-| 3 | Port checklist with localStorage | Prep checklist UX | Slice 1 |
-| 4 | Link itinerary IDs → place/hotel anchors | Cross-nav like legacy HTML | Places browser |
-| 5 | Add Vitest + Playwright smoke test for `/` | Locked testing stack | Core page stable |
+| 1 | Port Leaflet day map + point toggles | Route visualization | Coords catalog |
+| 2 | Port checklist with localStorage | Prep checklist UX | Home page |
+| 3 | Link itinerary IDs → place/hotel anchors | Cross-nav like legacy HTML | Places browser |
+| 4 | Add Vitest + Playwright smoke test for `/` | Locked testing stack | Core page stable |
 
 ## Done
 
 | # | Date | Task | Commit |
 |---|------|------|--------|
 | 1 | 2026-07-11 | `/setup-project` + Slice 1 Next.js trip home | `cc72276` |
-| 2 | 2026-07-11 | Slice 2: places/hotels tabs + filters | _(uncommitted)_ |
+| 2 | 2026-07-11 | Slice 2: places/hotels tabs + filters | `0534a3d` |
+| 3 | 2026-07-11 | Slice 3: place-image API + card media | _(uncommitted)_ |

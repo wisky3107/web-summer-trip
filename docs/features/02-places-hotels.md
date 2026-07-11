@@ -20,6 +20,6 @@ Browse **Place** and lodging cards with priority/backup and region filters. Sour
 
 ## Not in this slice
 
-- Place Photo via `/api/place-image`
+- Place Photo via `/api/place-image` — see [03-place-image.md](./03-place-image.md)
 - Leaflet Map
 - Anchor jump from itinerary Day blocks
