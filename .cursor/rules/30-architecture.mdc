@@ -1,0 +1,47 @@
+---
+description: Modular architecture and dependency-direction constraints for web app code
+globs: src/**/*.{ts,tsx,js,jsx}
+alwaysApply: false
+---
+
+# Architecture — modular design & dependency rules
+
+Goal: keep modules independent so the project stays understandable as it grows.
+Most "AI loses the thread past ~3k lines" failures are really coupling failures.
+
+## Module boundaries
+1. **One module, one responsibility.** A module owns a clear concern (routing, auth, data fetching, UI...).
+   If a file does two unrelated things, split it.
+2. **Public API only.** Other modules call a module through its declared public methods/exports,
+   never reach into its internal fields or private helpers.
+3. **No reaching across.** Don't have a page import another page's internal component directly.
+   Shared UI lives in `components/`; page-specific UI stays in the page's folder.
+
+## Dependency direction (no tangles)
+4. **Layered, one-way deps:** `shared` (types, utils, constants) ← `services` (business logic, API clients)
+   ← `features` (feature modules, hooks) ← `pages` (routes, page components). Arrows point one way.
+   Lower layers MUST NOT import higher layers (e.g. `shared` never imports `pages`).
+5. **No cycles.** Module A → B and B → A is forbidden. If two modules need each other, extract the
+   shared piece into a lower layer, or invert the dependency with an interface/context.
+6. **Decouple with contexts/interfaces.** Cross-module communication that would create a cycle or an
+   upward dependency goes through a React context, a callback prop, or a small interface — not a direct import.
+
+## Route & state discipline (prevents invisible coupling)
+7. **Single source of truth.** Each piece of app state (user session, cart, settings...) is owned by exactly
+   one module; others read it via its API or subscribe to its changes. Never store the same state in two places.
+8. **Pages own their route, features own their data.** A page is responsible for its URL segment and layout.
+   Feature modules own their data-fetching and business logic. Pages compose features; features don't know
+   which page they're on.
+9. **Props down, events up.** Parent passes data to children via props. Children notify parents via callbacks
+   or context updates. Never have a child directly mutate a parent's state.
+
+## Before adding a cross-module call (self-check)
+- [ ] Is the call going DOWN or sideways within the allowed direction (never UP a layer)?
+- [ ] Does it introduce a cycle? If yes → use a context/interface instead.
+- [ ] Am I using the target's public API (not its internals)?
+- [ ] Is a new global/singleton really needed, or can I pass the reference in?
+
+If a change forces a new cross-dependency, name it in the PLAN and update `ARCHITECTURE.md`.
+
+> Patterns & examples: `.cursor/skills/vibe-web-director/reference/architecture-playbook.md`
+> Project module map: `ARCHITECTURE.md`

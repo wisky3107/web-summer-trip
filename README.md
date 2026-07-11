@@ -1,24 +1,30 @@
 # web-summer-trip
 
-Kế hoạch du lịch xe hơi **Phan Rang + Đà Lạt** cho gia đình (2 vợ chồng + bé 4 tuổi), mùa hè 2026.
+Kế hoạch du lịch xe hơi **Phan Rang + Đà Lạt** cho gia đình 2 vợ chồng + bé 4 tuổi (mùa hè 2026).
 
-## Nội dung
+**Live:** [https://web-summer-trip.vercel.app](https://web-summer-trip.vercel.app)  
+**Repo:** [https://github.com/wisky3107/web-summer-trip](https://github.com/wisky3107/web-summer-trip)
 
-- [`index.html`](./index.html) — Trang visualize tương tác (địa điểm ưu tiên/backup, ưu nhược điểm, rủi ro đường, lịch trình, checklist)
-- [`phan-rang-da-lat-trip-plan.md`](./phan-rang-da-lat-trip-plan.md) — Tài liệu markdown đầy đủ
-
-## Xem local
-
-Mở `index.html` trực tiếp trong trình duyệt, hoặc:
+## Chạy local
 
 ```bash
-npx serve .
+pnpm install
+pnpm dev
 ```
 
-## Deploy
+Mở [http://localhost:3000](http://localhost:3000).
 
-Project static HTML, deploy tự động qua Vercel khi push lên `main`.
+## Stack
 
-## Nguồn dữ liệu
+- Next.js (App Router) + TypeScript + Tailwind CSS
+- Deploy trên Vercel
+- Nguồn nội dung: `phan-rang-da-lat-trip-plan.md`
+- HTML cũ (tham chiếu): `index.html`, `phan-rang-da-lat-trip-plan.html`
 
-Research từ last30days v3.11.1 (11/06–11/07/2026) + kiểm chứng web.
+## Ảnh Google Maps (tùy chọn)
+
+Trên Vercel, thêm `GOOGLE_MAPS_API_KEY` và bật Places API + Maps Static API. Endpoint hiện tại: `api/place-image.js` (sẽ port sang Next.js route handler).
+
+## Agent workflow
+
+Dự án dùng vibe-web-director. Xem `AGENTS.md`, `PROJECT_BRIEF.md`, `TASKS.md`.

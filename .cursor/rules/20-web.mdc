@@ -1,0 +1,138 @@
+---
+description: Web framework conventions — React/Next.js component patterns, routing, CDP grounding, Next.js MCP, and Playwright E2E
+globs: src/**/*.{tsx,jsx,ts,js}
+alwaysApply: false
+---
+
+# Web Framework Conventions
+
+Default stack: **React + TypeScript + Next.js + Tailwind CSS**. These conventions ground the agent
+in the real runtime, replacing guesswork with framework-first verification.
+
+## Grounding (Browser devtools + Next.js MCP + framework CLI)
+
+Before editing any page/component/route, verify the current state:
+- **Browser CDP (Chrome DevTools Protocol):** `Runtime.evaluate` for console logs, `DOM.getDocument`
+  for current DOM, `Network` domain for active requests.
+- **Next.js MCP:** route introspection (`app/` structure), middleware awareness, server component
+  analysis, build-time checks.
+- **Framework CLI:** `next dev` (dev server), `next build` (production check), `tsc --noEmit` (typecheck).
+- **Package manager:** `pnpm list <dep>` before referencing a dependency.
+
+Never assume a component, route, or dependency exists — ground first.
+
+## Component patterns
+
+### File per component, colocated tests
+```
+src/
+  components/
+    Button/
+      Button.tsx        # component
+      Button.spec.ts    # Playwright component test
+  app/
+    (dashboard)/
+      page.tsx          # page component
+      page.spec.ts      # Playwright E2E test
+```
+
+### Component structure (React + TypeScript)
+```typescript
+// Named export, explicit interface
+export interface ButtonProps {
+  label: string;
+  variant?: 'primary' | 'secondary';
+  onClick?: () => void;
+  disabled?: boolean;
+}
+
+export function Button({ label, variant = 'primary', onClick, disabled = false }: ButtonProps) {
+  return (
+    <button
+      className={cn(
+        'rounded-lg px-4 py-2 font-medium transition-colors',
+        variant === 'primary' && 'bg-blue-600 text-white hover:bg-blue-700',
+        variant === 'secondary' && 'bg-gray-200 text-gray-900 hover:bg-gray-300',
+        disabled && 'opacity-50 cursor-not-allowed'
+      )}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {label}
+    </button>
+  );
+}
+```
+
+- **Named exports** (not default) — makes refactoring and test imports predictable.
+- **Explicit props interface** — exported so parent components and tests can import it.
+- **Tailwind classes** — no inline CSS; complex styles extracted to a `cn()` call at the top.
+- **No business logic in components** — data fetching, auth checks, and state management live in hooks/services.
+
+## Routing (Next.js App Router)
+
+### Page layout
+```
+src/
+  app/
+    layout.tsx           # root layout (providers, metadata)
+    page.tsx             # home "/"
+    (auth)/
+      login/
+        page.tsx         # /login
+      signup/
+        page.tsx         # /signup
+    (dashboard)/
+      layout.tsx         # dashboard layout (sidebar, header)
+      page.tsx           # /dashboard
+      settings/
+        page.tsx         # /dashboard/settings
+    api/
+      [...path]/
+        route.ts         # API routes
+```
+
+- **Route groups** `(auth)`, `(dashboard)` — logical grouping without affecting URL.
+- **One `page.tsx` per leaf route** — avoid deep nesting; extract shared layout to parent `layout.tsx`.
+- **`loading.tsx` and `error.tsx`** — colocated with the page for per-route loading/error states.
+
+## State management
+
+Default: **React Context + hooks** for shared state; no external library unless approved.
+- App-wide state (auth, theme) → `src/providers/`
+- Feature-specific state → colocated in the feature folder as a custom hook
+- Server state (data fetching) → `fetch` in server components, or `TanStack Query` if approved for complex caching
+
+## E2E testing (Playwright)
+
+All browser verification uses Playwright. Colocate `.spec.ts` files with components/pages.
+
+```typescript
+// src/app/(dashboard)/page.spec.ts
+import { test, expect } from '@playwright/test';
+
+test('dashboard loads with user name', async ({ page }) => {
+  await page.goto('/dashboard');
+  await expect(page.getByTestId('user-greeting')).toContainText('Welcome');
+});
+```
+
+- **`data-testid` for selectors** — never use CSS classes or nested hierarchies in test selectors.
+- **Test the user-facing behavior, not implementation** — interact via clicks/typing, assert via visible text/DOM state.
+- **CI: `npx playwright test`** — run as a gate in `commit-guard` (gate 5 BEHAVIOR) and in CI pipeline.
+
+## Safety rules
+
+1. **Never hand-edit `package-lock.json`, `yarn.lock`, or `pnpm-lock.yaml`.** Use the package manager.
+2. **Never hand-edit `.next/` or build output.** Regenerate via `next build`.
+3. **Routes must exist before linking.** Check `app/` directory structure before adding a `<Link>`.
+4. **`use client` directive only when needed.** Server components by default; add `'use client'` only
+   for interactivity (event handlers, hooks, browser APIs).
+5. **`next/link` for internal routes, `<a>` for external.** The agent must distinguish these.
+
+## Self-check before editing a web file
+
+- [ ] Grounded via dev server + Next.js MCP (is the route alive)? - [ ] Component exists or is new?
+- [ ] Following `src/` folder conventions? - [ ] TypeScript strict mode on?
+- [ ] No raw `useEffect` for data fetching (use server components or hooks)?
+- [ ] Colocated `.spec.ts` for new interactive components/pages?

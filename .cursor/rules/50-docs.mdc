@@ -1,0 +1,33 @@
+---
+description: Documentation flow — docs/features/docs-index.md is the discovery map and docs are part of the deliverable
+alwaysApply: true
+---
+
+# Docs flow — discovery & upkeep
+
+## Discovery (read before implementing)
+- When the user tags `@docs/features` / `docs-index.md`, or a task requires finding the scope of an
+  existing feature, route, module, or file, read `docs/features/docs-index.md` first — it is the
+  canonical source map.
+- Then read the related feature docs it points to before implementing or answering.
+  Use them to guide implementation paths, naming, and behavior decisions.
+- If those docs do not clearly explain the target's behavior, owning files, dependencies, and
+  constraints, follow the Scope Discovery gate in `10-vibe-loop.mdc`: refresh a missing or stale
+  knowledge graph with `/understand`, then run `/understand-explain <feature-or-file>`.
+- A graph is stale when its metadata is missing, its recorded commit differs from current `HEAD`,
+  or relevant target files changed after generation. Use `/understand --full` when relevant staged
+  or unstaged changes cannot be represented by commit-based incremental analysis. Do not refresh an
+  up-to-date graph when the docs already answer the scope question.
+- To generate or refresh feature docs and the index, use the `/create-docs` skill.
+
+## Upkeep (docs are part of the deliverable, not optional follow-up)
+- If the scope includes docs, review the relevant Markdown docs before planning or implementing.
+- If behavior, flow, setup, naming, or usage changes, update the related `.md` files
+  in the same task outcome as the code change.
+- If no doc update is needed, explicitly confirm why in the final response.
+
+## Auto-trigger (don't wait to be asked)
+- A feature that adds/changes a **feature, route, or API endpoint** automatically triggers `/create-docs`
+  for the affected feature(s) — enforced as commit-guard gate 6 (DOCS), staged in the same commit.
+- "The user didn't ask for docs" is not a reason to skip: invoke the skill yourself.
+  Only skip when nothing user-facing or route-level changed, and say why.

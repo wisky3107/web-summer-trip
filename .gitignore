@@ -1,6 +1,26 @@
-.vercel
-.env
-.env.*
+# Dependencies
 node_modules/
+
+# Next.js
+.next/
+out/
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Env
+.env
+.env*.local
+
+# Debug / OS
+npm-debug.log*
+pnpm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Vercel
+.vercel
+
+# Understand-Anything local scratch (commit knowledge-graph.json if sharing with team)
+.understand-anything/intermediate/
+.understand-anything/diff-overlay.json
+.ua/intermediate/

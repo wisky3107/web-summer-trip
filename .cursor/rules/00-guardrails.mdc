@@ -1,0 +1,39 @@
+---
+description: Hard guardrails against AI/user illusion and project bloat for vibe-coding web apps
+alwaysApply: true
+---
+
+# Guardrails — anti-illusion & anti-bloat
+
+These laws override convenience. If you are about to break one, STOP and redo.
+
+## A. Anti-illusion (anti-hallucination)
+
+1. **Ground before edit.** Before touching a page/element/component/dependency, query the real state via
+   Browser devtools MCP (CDP: DOM inspection, console logs, network requests) or framework CLI
+   (`next dev`, `npm run dev`). Never invent API/component/dependency names.
+2. **Plan-first.** For non-trivial requests, output a short plan (files to touch, assumptions, risks) → wait for approval.
+3. **No silent claims.** Don't say "it works / it's fixed" without an actual browser E2E check. State what is unverified.
+4. **Don't trust self-summary.** After editing, read the real diff (file/line/path); don't trust your own summary.
+5. **Name invariants.** Before editing, write down what must NOT change (public API, route contract, component interface).
+   Keep existing error handling; if you remove a `try/catch`, justify why.
+6. **Reality-check the user.** Mention the 70% problem: the easy demo is not the hard part
+   (auth, error states, loading skeletons, edge-case data, responsive breakpoints).
+
+## B. Anti-bloat
+
+7. **One feature at a time.** Build the smallest piece that runs. "The most valuable code is the code you don't write."
+8. **Respect the change budget** in `SCOPE.md`. Diff >2x expected, or touching out-of-scope files → STOP and ask.
+9. **No bonus work.** No "while I'm here" refactor/rename/format/future-proofing. Adjacent issues go to `FOLLOWUPS.md`.
+10. **No new dependency** unless approved. Prefer a few lines of your own over pulling in a library.
+11. **Reject sweeping edits.** If a change is too big to review in a minute → split it into reviewable pieces.
+12. **No dependency litter.** Don't generate placeholder components/files outside the plan. Remove unused
+    dependencies via the package manager (`npm uninstall`, `pnpm remove`), never by raw filesystem deletes.
+
+## Self-check before responding
+
+- [ ] Grounded via Browser devtools / framework CLI (if touching UI/routes)? - [ ] Inside `SCOPE.md`?
+- [ ] Diff matches expectations (file/line)? - [ ] Any unverified claims?
+- [ ] Adjacent issues parked in `FOLLOWUPS.md` instead of done now?
+
+> Rationale + research sources: `.cursor/skills/vibe-web-director/reference/guardrails.md`

@@ -1,0 +1,116 @@
+---
+description: The controlled Plan to Build to Verify loop for every vibe-coding request
+alwaysApply: true
+---
+
+# Vibe Loop — Plan → Build → Verify (mandatory per request)
+
+Every request runs the three phases. Never jump straight into code. How heavy each phase is
+depends on task size — **classify first**, then run the matching lane.
+
+## Task size router (before anything else)
+
+| Size | Signals | Lane |
+|------|---------|------|
+| **S — tweak** | ≤2 files, ~≤20 lines, no new module/route/dependency/component (tune a constant, copy/style swap) | PLAN shrinks to one stated line (criterion + files), **no approval wait**. VERIFY = dev server check + targeted E2E of that one behavior. Commit still via `/commit-guard`. |
+| **M — feature** (default) | One feature, one route/component ± its styling, fits the `SCOPE.md` change budget | The full loop below, as written. |
+| **L — epic** | New route group, touches several systems, exceeds one change budget, or spans sessions | `/grill-with-docs` first → write a **slice roadmap**: ordered S/M slices, each independently shippable and committable → record it in `docs/plans/<feature>.md` (or `/to-tickets` if a tracker is configured) → run the loop once per slice, one commit per slice → regression pass after the last slice. Warn about the 70% problem upfront. |
+| **BUG** | Director reports something broken | **Reproduce BEFORE editing** (open it in browser devtools, or assert via Browser MCP). Success criterion = that reproduction turned green. Then proceed as S or M; escalation per "When stuck". |
+
+S-size exceptions that still require approval before editing: the change touches `shared/` or
+`services/`, an invariant in `SCOPE.md`, or any config/env change.
+
+### Log the size (mandatory, first output line)
+
+The very first line of the response — before any plan, question, or tool call — MUST state
+the classification in this fixed format, so the director always sees which lane is running:
+
+```
+Task size: <S | M | L | BUG> — <≤10-word reason> → <next step>
+```
+
+Examples:
+- `Task size: S — tune button padding in Navbar → editing now, E2E check after`
+- `Task size: M — new settings page, fits budget → writing PLAN for approval`
+- `Task size: L — auth system spans login+register+session+middleware → /grill-with-docs first, then slice roadmap`
+- `Task size: BUG — form submit doesn't show validation errors → reproducing before any edit`
+
+If new information mid-task changes the size (e.g. an S tweak reveals it needs a new route),
+log a re-classification line and switch lanes before continuing.
+
+## Scope Discovery gate — docs first, graph fallback
+
+Before planning or editing when the task depends on understanding an existing feature, route, module,
+or file:
+
+1. Read `docs/features/docs-index.md`, then the related feature docs it points to.
+2. If those docs clearly identify the behavior, owning files, dependencies, and constraints, use
+   them as the scope source and continue. Do not run extra analysis.
+3. If the docs are missing relevant detail or disagree with the code, inspect
+   `.understand-anything/knowledge-graph.json` and `meta.json`.
+4. Run `/understand` before continuing when the graph or metadata is missing, its recorded commit
+   differs from current `HEAD`, or relevant target files have changed since it was generated.
+   Follow the skill's incremental path for committed changes. Use `/understand --full` when relevant
+   staged or unstaged changes make commit metadata insufficient. Do not invent a substitute graph.
+5. With a usable graph, run `/understand-explain <feature-or-file>` for the specific target. Use its
+   source-backed explanation to identify files, connections, data flow, risks, and invariants.
+
+**Model routing for Understand skills:** `/understand` and `/understand-*` do not require a
+high-reasoning model. Prefer Cursor **Auto** for this discovery work. Skills cannot switch the active
+chat model themselves, so if Auto is not already selected, ask the director to choose Auto in
+Cursor's model picker before invoking them. After discovery, choose the BUILD model separately at
+PLAN approval; do not spend a strongest-model run solely on graph generation or explanation.
+
+Do not enter PLAN or edit related files until this gate provides a clear scope. This gate discovers
+existing behavior; it does not authorize extra refactors or broaden `SCOPE.md`.
+
+## Grill gate — mandatory for M and L features (do not skip)
+
+Before writing any plan for an **M or L** feature, run this gate. The goal is to ground the
+plan in the project's domain language so terminology stays consistent across sessions.
+
+**This is an interactive gate. The agent must inform the user and ask — never decide silently.**
+
+| Size | Action |
+|------|--------|
+| **M** (feature) | Quick-grill: inform the user that the grill gate is running. Check if `CONTEXT.md` exists. If yes, read it, pick 2–3 relevant terms, and present any conflicts to the user for resolution. If no `CONTEXT.md`, ask the user 2–3 questions to extract core domain terms, confirm them back, then write `CONTEXT.md` with the confirmed terms. |
+| **L** (epic) | Full interactive `/grill-with-docs` session: interview the user one question at a time, challenge every design decision against the glossary, resolve terminology, update `CONTEXT.md` inline with each confirmed term. Then produce the slice roadmap. |
+
+Do NOT write a single plan line until this gate is satisfied. Do NOT invent terms — ask the
+user. A plan without domain grounding drives terminology drift across sessions.
+
+## 1. PLAN (no file edits)
+- State the goal as **one verifiable success criterion** (e.g. "click 'Sign Up' → form validates and redirects to /dashboard").
+- List: files to touch, assumptions, risks, invariants (what must not change).
+- If scope is unclear → ask 1–2 questions first. For a big or fuzzy feature, run
+  `/grill-with-docs` to resolve open decisions before writing the plan. Wait for the user to approve.
+- **Model choice at approval**: alongside the plan, offer who executes BUILD —
+  (a) continue with the current model, or (b) run BUILD in a subagent with a model the user
+  picks (cheap/fast model for mechanical edits, strongest model for tricky logic). Use the
+  approval question to capture this; default to (a) if the user doesn't care. When (b),
+  launch the subagent with the full plan + invariants in its prompt, then run VERIFY yourself.
+
+## 2. BUILD (smallest change)
+- Do only the agreed piece. Use browser devtools / framework CLI to read the real state before editing.
+- Keep the change budget (`SCOPE.md`). Don't touch out-of-scope files.
+
+## 3. VERIFY (gate — never skip)
+- **Sync first (automatic, every time code changed):** run the framework build/lint
+  (`next build` / `npm run build`, `tsc --noEmit`, `npm run lint`), check for compile/lint
+  errors, and reload the dev server — BEFORE any E2E check, whether the agent or the director tests.
+  Never let the director test stale code.
+- **Route/component integrity check (when pages/components added or changed):**
+  verify the page loads at the expected URL, no 404, no runtime errors in console.
+- Run dev server. **E2E check** the feature per `E2E_CHECKLIST.md`.
+- Scan the diff: file count, line count, paths. If it deviates → revert the extra.
+- Report to the user in plain words: *what it does*, *how it was verified*, *what is still uncertain*.
+- **Commit** as soon as the app still runs (each step = one commit) via `/commit-guard`. Git is the Undo button.
+
+## When stuck
+- After 2 failed fixes on the same bug → switch to `/diagnosing-bugs` (reproduce → minimise → hypothesise →
+  fix → regression-test) instead of shotgun patching.
+- Same bug > 3 times / past ~40 prompts without success → this is the "70% wall", not your fault.
+  **Revert** to the last good commit, narrow scope, retry.
+- Long chat / repeating old bugs → propose a **fresh session** (avoid context rot) and reload
+  `PROJECT_BRIEF.md` + `SCOPE.md` + `ARCHITECTURE.md` + `DECISIONS.md` + `TASKS.md` + the active slice roadmap
+  (`docs/plans/<feature>.md`) if mid-epic.

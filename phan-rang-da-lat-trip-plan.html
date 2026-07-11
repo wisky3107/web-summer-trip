@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phan Rang + Đà Lạt | Kế hoạch gia đình 2026</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIINfQ46jZEA6YI+ObTRR9BMY4V9epC59BQ=" crossorigin="">
   <style>
     :root {
       --ocean: #0ea5e9;
@@ -197,6 +199,49 @@
       box-shadow: var(--shadow-lg);
     }
     .place-card.hidden { display: none; }
+    .place-media {
+      position: relative;
+      height: 160px;
+      background: linear-gradient(135deg, #dbeafe, #dcfce7);
+      overflow: hidden;
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+    .place-media img,
+    .place-media-embed {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+    .place-media img { object-fit: cover; }
+    .place-media-embed {
+      display: none;
+      pointer-events: none;
+    }
+    .place-media.embed-fallback img { display: none; }
+    .place-media.embed-fallback .place-media-embed { display: block; }
+    .place-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.34), transparent 55%);
+      pointer-events: none;
+    }
+    .place-media-badge {
+      position: absolute;
+      left: 0.65rem;
+      bottom: 0.55rem;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1e293b;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
     .place-header {
       padding: 1rem 1.25rem;
       display: flex;
@@ -244,6 +289,152 @@
     .cons h4 { color: var(--danger); }
     .pros ul, .cons ul { padding-left: 1.1rem; }
     .pros li, .cons li { margin-bottom: 0.25rem; }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0 1.25rem 1.25rem;
+    }
+    .action-link, .inline-link {
+      color: var(--ocean-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      background: #eff6ff;
+      font-size: 0.78rem;
+    }
+    .action-link:hover, .inline-link:hover { text-decoration: underline; }
+    .timeline-ref {
+      display: inline-block;
+      color: var(--ocean-dark);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed currentColor;
+    }
+    .timeline-ref:hover { color: var(--forest-dark); }
+
+    /* Hotels */
+    .hotel-intro {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hotel-combos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .hotel-combo-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .hotel-combo-card.recommended { border-color: #93c5fd; }
+    .hotel-combo-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .hotel-combo-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .combo-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ocean-dark);
+      margin-bottom: 0.35rem;
+    }
+    .hotel-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0 1.25rem 0.65rem;
+    }
+    .hotel-meta-row span {
+      font-size: 0.72rem;
+      background: #f1f5f9;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+    .hotel-fit {
+      margin: 0 1.25rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--forest-dark);
+      background: #f0fdf4;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--forest);
+    }
+
+    /* Interactive map */
+    .map-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .map-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .map-toolbar h3 { font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .map-help { color: var(--muted); font-size: 0.82rem; }
+    .map-day-controls, .map-point-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-content: flex-start;
+    }
+    .map-day-btn {
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .map-day-btn.active { color: white; }
+    .map-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.6rem;
+      background: #f8fafc;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .map-toggle input { accent-color: var(--priority); }
+    #trip-map { height: 460px; width: 100%; z-index: 1; }
+    .map-fallback {
+      display: none;
+      padding: 1rem 1.25rem;
+      color: var(--danger);
+      background: var(--danger-bg);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 760px) {
+      .map-toolbar { grid-template-columns: 1fr; }
+      #trip-map { height: 360px; }
+    }
 
     /* Risk table */
     .risk-table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); }
@@ -388,7 +579,7 @@
     }
 
     @media print {
-      .tabs, .filters, .tab-btn { display: none !important; }
+      .tabs, .filters, .tab-btn, .map-shell { display: none !important; }
       .tab-panel { display: block !important; }
       .place-card.hidden { display: block !important; }
       .hero { background: #1e293b !important; print-color-adjust: exact; }
@@ -417,6 +608,7 @@
     <div class="stat-card"><div class="stat-value">10</div><div class="stat-label">điểm ưu tiên</div></div>
     <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">điểm backup</div></div>
     <div class="stat-card"><div class="stat-value">22</div><div class="stat-label">rủi ro đường</div></div>
+    <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">KS gợi ý</div></div>
   </div>
 
   <!-- Route -->
@@ -430,6 +622,26 @@
       <div class="route-node dalat">Đà Lạt<br><small>Mát · Mưa chiều 15–24°C</small></div>
       <div class="route-arrow">→<span>300 km · 6–7h<br>QL20 · Đèo Bảo Lộc</span></div>
       <div class="route-node hcm">TP.HCM</div>
+    </div>
+  </section>
+
+  <!-- Interactive map -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">🧭</span> Bản đồ lịch trình</h2>
+    <div class="map-shell">
+      <div class="map-toolbar">
+        <div>
+          <h3>Route theo ngày</h3>
+          <p class="map-help">Chọn ngày để xem cung đường. Với ngày có nhiều điểm, bật/tắt từng điểm để cập nhật marker và đường nối.</p>
+          <div class="map-day-controls" id="map-day-controls"></div>
+        </div>
+        <div>
+          <h3>Điểm trong ngày</h3>
+          <div class="map-point-controls" id="map-point-controls"></div>
+        </div>
+      </div>
+      <div id="trip-map" aria-label="Bản đồ cung đường Phan Rang Đà Lạt"></div>
+      <div class="map-fallback" id="map-fallback">Không tải được bản đồ. Có thể do trình duyệt đang offline hoặc CDN Leaflet bị chặn.</div>
     </div>
   </section>
 
@@ -474,6 +686,7 @@
     <h2 class="section-title"><span class="icon">📍</span> Địa điểm tham quan</h2>
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="places">Tất cả địa điểm</button>
+      <button class="tab-btn" data-tab="hotels">Khách sạn</button>
       <button class="tab-btn" data-tab="itinerary">Lịch trình 5N4Đ</button>
       <button class="tab-btn" data-tab="risks">Rủi ro đường</button>
       <button class="tab-btn" data-tab="checklist">Checklist</button>
@@ -481,7 +694,7 @@
 
     <!-- Tab: Places -->
     <div class="tab-panel active" id="tab-places">
-      <div class="filters">
+      <div class="filters" data-target="places">
         <button class="filter-chip active" data-filter="all">Tất cả</button>
         <button class="filter-chip" data-filter="priority">⭐ Ưu tiên cao</button>
         <button class="filter-chip backup" data-filter="backup">🔄 Backup</button>
@@ -489,6 +702,20 @@
         <button class="filter-chip" data-filter="dalat">Đà Lạt</button>
       </div>
       <div class="places-grid" id="places-grid"></div>
+    </div>
+
+    <!-- Tab: Hotels -->
+    <div class="tab-panel" id="tab-hotels">
+      <p class="hotel-intro">Gợi ý lưu trú cho gia đình 2+1 (bé 4 tuổi) + xe hơi · Nguồn last30days 11/07/2026 (TikTok, OTA, web). Phan Rang <strong>1 đêm</strong> gần Ninh Chữ · Đà Lạt <strong>2 đêm</strong> có sân/khoảng chơi.</p>
+      <div class="hotel-combos" id="hotel-combos"></div>
+      <div class="filters" data-target="hotels">
+        <button class="filter-chip active" data-filter="all">Tất cả</button>
+        <button class="filter-chip" data-filter="priority">⭐ Ưu tiên</button>
+        <button class="filter-chip backup" data-filter="backup">🔄 Backup</button>
+        <button class="filter-chip" data-filter="phanrang">Phan Rang</button>
+        <button class="filter-chip" data-filter="dalat">Đà Lạt</button>
+      </div>
+      <div class="places-grid" id="hotels-grid"></div>
     </div>
 
     <!-- Tab: Itinerary -->
@@ -511,9 +738,11 @@
 </div>
 
 <footer>
-  Nguồn: last30days v3.11.1 (11/06–11/07/2026) · TikTok, YouTube, Instagram, Reddit · Kèm <code>phan-rang-da-lat-trip-plan.md</code>
+  Nguồn: last30days v3.11.1 (11/06–11/07/2026) · TikTok, YouTube, Instagram, Reddit · KS: verify 11/07/2026 · Ảnh card: Google Maps (Places API qua <code>/api/place-image</code> khi có <code>GOOGLE_MAPS_API_KEY</code>) · Kèm <code>phan-rang-da-lat-trip-plan.md</code>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 const places = [
   { id:'P1', name:'Biển Ninh Chữ', region:'phanrang', type:'priority', time:'Sáng + chiều mát', category:'Biển',
@@ -584,10 +813,190 @@ const places = [
     cons:['Phụ thuộc thời tiết','Không nổi bật bằng ZooDoo/Puppy Farm','Cần check giờ mở cửa','Đường có thể trơn khi mưa'] },
 ];
 
+const hotelCombos = [
+  { tag:'Khuyên dùng', title:'Hoàn Mỹ + Saphir', desc:'Cân bằng giá/chất lượng: biển yên Ninh Chữ + KS trung tâm ĐL sân rộng (208K views TikTok). Gần P1, D4.' },
+  { tag:'Bé thích nước', title:'TTC + Dalat Wonder', desc:'Công viên nước Phan Rang + resort tích hợp Wonderland (backup mưa mạnh). All-in-one, ít chạy xe chiều mưa.' },
+  { tag:'Bé thích sân rộng', title:'Hoàn Mỹ + Mơ Stay', desc:'Family room biển + Rừng Thông Mơ/Mơ Park (sân cát, lớp làm bánh). Chấp nhận xa trung tâm, cần xe mỗi ngày.' },
+];
+
+const hotels = [
+  { id:'H-P1', name:'Hoàn Mỹ Resort Ninh Chữ', region:'phanrang', type:'priority', nights:'1 đêm', price:'~1,5–2,5 tr/đêm',
+    meta:['Beachfront Yên Ninh','Family 2PN ~69m²','Hồ bơi trẻ em','Free parking'],
+    pros:['Sát biển Ninh Chữ, đi bộ vài phút','Deluxe Family 4 NL + 2 trẻ <6','Khu vui chơi trẻ em + sân vườn','Yên, sạch hơn TTC'],
+    cons:['Giá cao hơn KS 3 sao trung tâm','Villa/hồ bơi riêng đắt','Spa/gym ít review social','Cần đặt sớm T6–8'],
+    fit:'Ngày 1 chiều tắm biển · Ngày 2 sáng P2/P3, trưa nghỉ KS', signal:'Booking/OTA · web gia đình' },
+  { id:'H-P2', name:'TTC Resort Ninh Thuận', region:'phanrang', type:'priority', nights:'1 đêm', price:'~1,2–2 tr/đêm',
+    meta:['Biển riêng Ninh Chữ','Công viên nước','Xe đạp free','Bãi tắm lưới an toàn'],
+    pros:['Bé thích công viên nước + hồ bơi','Review OTA: phù hợp gia đình','Sát biển, không cần xe ra bãi','Combo 2 NL + 1 trẻ <6'],
+    cons:['Phòng hơi cũ theo một số review','Công viên nước đóng ~18h','Buffet sáng đông, ít món','Mùi cống cục bộ'],
+    fit:'Bé hiếu động, muốn chơi nước ngay tại KS', signal:'OTA review gia đình' },
+  { id:'H-P3', name:'Saigon Ninh Chu Hotel & Resort', region:'phanrang', type:'backup', nights:'1 đêm', price:'~2–3 tr/đêm',
+    meta:['4 sao','Sân chơi + trông trẻ','Hồ bơi trẻ em','Bãi biển riêng'],
+    pros:['Tiện ích gia đình đầy đủ','1 bé <6 tuổi miễn phí giường','Gần Ninh Chữ ~5 km','Nhà hàng view biển'],
+    cons:['Không có extra bed/giường phụ','Giá cao segment 4 sao','Rating OTA ~7,4/10','Bé 4 tuổi ngủ chung giường'],
+    fit:'Backup nếu Hoàn Mỹ/TTC hết phòng', signal:'Expedia · web resort' },
+  { id:'H-D1', name:'Saphir Dalat Hotel', region:'dalat', type:'priority', nights:'2 đêm', price:'~800K–1,5 tr/đêm',
+    meta:['Trung tâm Phan Như Thạch','Sân vườn + cỏ','Free parking','Kid zone'],
+    pros:['208K views TikTok gia đình có bé','Sân rộng – bé chơi tại chỗ','Gần D4 Quảng trường Lâm Viên','Đồ cổ thú vị cho bé khám phá'],
+    cons:['Không rộng bằng resort ngoại ô','Phòng vintage – không phải gu mọi người','Đông cuối tuần','Kid zone nhỏ hơn MerPerle'],
+    fit:'Combo cân bằng nhất cho plan 5N4Đ · Ngày 3–4', signal:'TikTok @dulich.amthuc · Booking' },
+  { id:'H-D2', name:'Mơ Stay / Rừng Thông Mơ', region:'dalat', type:'priority', nights:'2 đêm', price:'~1,5–3 tr/đêm',
+    meta:['Hồ Tuyền Lâm ~8 km','Mơ Park sân cát','Nôi/cũi có','Club trẻ em'],
+    pros:['Mơ Park: cầu trượt, làm bánh/pizza','Sân vườn rộng giữa rừng thông','Parking free – hợp xe hơi','Coi KS như điểm chơi buổi sáng'],
+    cons:['Xa trung tâm & ZooDoo (~35 km)','Cần xe mỗi ngày','Giá villa cao','Không viral TikTok bằng Saphir'],
+    fit:'Ưu tiên bé chơi ngoài trời tại KS hơn đi chợ đêm', signal:'Web chính thức · Booking' },
+  { id:'H-D3', name:'Dalat Wonder Resort', region:'dalat', type:'priority', nights:'2 đêm', price:'~1,5–2,8 tr/đêm',
+    meta:['Hồ Tuyền Lâm','Wonderland trong KS','Hồ bơi trẻ em','Family room'],
+    pros:['Gom Dalat Wonderland – backup mưa','Family room 4–5 người','Bé <6 miễn phí giường phụ','Resort 5 sao view hồ'],
+    cons:['Xa trung tâm (~7 km Lâm Viên)','Giá T7/CN cao','Một số trò ngoài trời phụ thuộc mưa','Cần xe hoặc shuttle'],
+    fit:'Dự báo mưa chiều nhiều · thay B-D4 không cần chạy xa', signal:'TikTok voucher · Traveloka' },
+  { id:'H-D4', name:'MerPerle Dalat Hotel', region:'dalat', type:'backup', nights:'2 đêm', price:'~1,2–2 tr/đêm',
+    meta:['Kid Club tầng B1','Hồ bơi nước ấm','Gần trung tâm hơn Mơ Stay','VR + nhà banh'],
+    pros:['Chơi trong nhà khi mưa tốt','Nhà banh, Jump, Lego','Hồ bơi ấm cho bé','Gần trung tâm hơn resort hồ'],
+    cons:['Sân ngoài trời không rộng bằng Saphir','Game Center tính phí','Ồn cuối tuần','Ít signal TikTok gia đình'],
+    fit:'Backup mưa: thay C\'KidZone nếu ở trung tâm', signal:'Web chính thức MerPerle' },
+  { id:'H-D5', name:'Grand Mercure Dalat', region:'dalat', type:'backup', nights:'2 đêm', price:'~2–3,5 tr/đêm',
+    meta:['Family Deluxe 50m²','Gần sân chơi trẻ','Hồ bơi + vườn hoa','5 sao'],
+    pros:['Phòng family gần khu trẻ em','Vườn rộng, e-bike trong KS','Chất lượng 5 sao ổn định','Block nghỉ trưa bé tiện'],
+    cons:['Giá cao nhất nhóm gợi ý','Xa ZooDoo/Puppy Farm','Ít content TikTok VN','Overkill nếu chỉ ngủ + đi chơi'],
+    fit:'Ngân sách cao, muốn resort cao cấp có sân chơi', signal:'Web Grand Mercure · OTA' },
+];
+
+const placeDetails = {
+  'P1': { query:'Biển Ninh Chữ Ninh Thuận', coords:[11.5908, 109.0207] },
+  'P2': { query:'Đồng cừu An Hòa Ninh Thuận', coords:[11.7224, 108.9856] },
+  'P3': { query:'Vườn nho Thái An Ninh Thuận', coords:[11.7044, 109.1302] },
+  'P4': { query:'Vịnh Vĩnh Hy Ninh Thuận tàu đáy kính', coords:[11.7164, 109.1891] },
+  'P5': { query:'Tháp Po Klong Garai Phan Rang', coords:[11.6019, 108.9496] },
+  'B-P1': { query:'Hang Rái Ninh Thuận', coords:[11.7116, 109.1782] },
+  'B-P2': { query:'Biển Ninh Chữ Ninh Thuận', coords:[11.5908, 109.0207] },
+  'B-P3': { query:'Đồi cát Nam Cương Ninh Thuận', coords:[11.5425, 109.0128] },
+  'B-P4': { query:'cà phê ven biển Ninh Chữ Phan Rang', coords:[11.5908, 109.0207] },
+  'B-P5': { query:'Chùa Long Sơn Cổ Tự Phan Rang Ninh Thuận', coords:[11.5917, 108.9941] },
+  'D1': { query:'ZooDoo Đà Lạt', coords:[12.0828, 108.4548] },
+  'D2': { query:'Puppy Farm Đà Lạt Mongo Land', coords:[11.9227, 108.3635] },
+  'D3': { query:'vườn dâu tây Đà Lạt', coords:[11.9527, 108.4376] },
+  'D4': { query:'Quảng trường Lâm Viên Hồ Xuân Hương Đà Lạt', coords:[11.9404, 108.4422] },
+  'D5': { query:'Saphir Dalat Hotel sân vườn', coords:[11.9434, 108.4343] },
+  'B-D1': { query:"C'KidZone Đà Lạt", coords:[11.9404, 108.4361] },
+  'B-D2': { query:'Delight Park Đà Lạt', coords:[11.9391, 108.3862] },
+  'B-D3': { query:'Dang Dan Cafe Kids House Đà Lạt', coords:[11.9468, 108.4386] },
+  'B-D4': { query:'Dalat Wonderland Hồ Tuyền Lâm', coords:[11.8957, 108.4167] },
+  'B-D5': { query:'GO Đà Lạt BigFun', coords:[11.9388, 108.4380] },
+  'B-D6': { query:'Fresh Garden Làng Cổ Tích Đà Lạt', coords:[11.9273, 108.3921] },
+  'B-D7': { query:'Frenzy Farm Đà Lạt', coords:[11.9500, 108.3950] },
+};
+
+const hotelDetails = {
+  'H-P1': { query:'Hoàn Mỹ Resort Ninh Chữ', coords:[11.5924, 109.0200] },
+  'H-P2': { query:'TTC Resort Ninh Thuận Ninh Chữ', coords:[11.5887, 109.0182] },
+  'H-P3': { query:'Saigon Ninh Chu Hotel Resort', coords:[11.5862, 109.0195] },
+  'H-D1': { query:'Saphir Dalat Hotel Phan Như Thạch', coords:[11.9434, 108.4343] },
+  'H-D2': { query:'Mơ Stay Rừng Thông Mơ Đà Lạt Hồ Tuyền Lâm', coords:[11.9007, 108.4180] },
+  'H-D3': { query:'Dalat Wonder Resort Hồ Tuyền Lâm', coords:[11.8957, 108.4167] },
+  'H-D4': { query:'MerPerle Dalat Hotel', coords:[11.9440, 108.4554] },
+  'H-D5': { query:'Grand Mercure Dalat', coords:[11.9318, 108.4496] },
+};
+
+const routePoints = {
+  HCM: { id:'HCM', name:'TP.HCM', query:'Thành phố Hồ Chí Minh', coords:[10.7769, 106.7009] },
+  PT: { id:'PT', name:'Phan Thiết / trạm nghỉ', query:'Phan Thiết Bình Thuận', coords:[10.9805, 108.2615] },
+  NgoanMuc: { id:'NgoanMuc', name:'Đèo Ngoạn Mục', query:'Đèo Ngoạn Mục QL27', coords:[11.7558, 108.6076] },
+  BaoLoc: { id:'BaoLoc', name:'Đèo Bảo Lộc', query:'Đèo Bảo Lộc QL20', coords:[11.5234, 107.8073] },
+};
+
+const dayColors = { 1:'#0ea5e9', 2:'#f59e0b', 3:'#059669', 4:'#8b5cf6', 5:'#ef4444' };
+const dayRoutes = [
+  { day:1, title:'TP.HCM → Phan Rang', ids:['HCM','PT','P1','H-P1'] },
+  { day:2, title:'Phan Rang: cừu · nho · Vĩnh Hy/Tháp Chàm', ids:['H-P1','P2','P3','P4','P5'] },
+  { day:3, title:'Phan Rang → Đà Lạt', ids:['H-P1','NgoanMuc','H-D1','D4'] },
+  { day:4, title:'Đà Lạt cho bé', ids:['H-D1','D1','D2','D3','B-D4','B-D1'] },
+  { day:5, title:'Đà Lạt → TP.HCM', ids:['H-D1','BaoLoc','HCM'] },
+];
+
+function googleMapsUrl(query) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+function googleSearchUrl(query) {
+  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+}
+
+function googleMapsEmbedUrl(query, coords) {
+  const [lat, lng] = coords || [];
+  if (lat && lng) {
+    return `https://maps.google.com/maps?q=${lat},${lng}&hl=vi&z=15&output=embed`;
+  }
+  return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&hl=vi&z=15&output=embed`;
+}
+
+function placeImageApiUrl(query, coords) {
+  const [lat, lng] = coords || [];
+  if (!query || lat == null || lng == null) return '';
+  return `/api/place-image?q=${encodeURIComponent(query)}&lat=${lat}&lng=${lng}`;
+}
+
+function renderPlaceMedia(item) {
+  const mapsLink = googleMapsUrl(item.query);
+  const embedUrl = googleMapsEmbedUrl(item.query, item.coords);
+  const imageUrl = placeImageApiUrl(item.query, item.coords);
+  const embedOnly = !imageUrl;
+
+  return `
+    <a class="place-media${embedOnly ? ' embed-fallback' : ''}" href="${mapsLink}" target="_blank" rel="noopener"
+      data-embed-url="${embedUrl}" data-title="Google Maps: ${item.name}" title="Xem ảnh & thông tin trên Google Maps">
+      ${imageUrl ? `<img src="${imageUrl}" alt="${item.name}" loading="lazy">` : ''}
+      ${embedOnly ? `<iframe class="place-media-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${embedUrl}" title="Google Maps: ${item.name}" tabindex="-1"></iframe>` : ''}
+      <span class="place-media-badge">Google Maps</span>
+    </a>
+  `;
+}
+
+function setupPlaceMediaFallbacks(root = document) {
+  root.querySelectorAll('.place-media img').forEach(img => {
+    if (img.dataset.fallbackBound) return;
+    img.dataset.fallbackBound = '1';
+    img.addEventListener('error', () => {
+      const media = img.closest('.place-media');
+      if (!media || media.classList.contains('embed-fallback')) return;
+      media.classList.add('embed-fallback');
+      img.remove();
+      if (!media.querySelector('iframe')) {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'place-media-embed';
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.src = media.dataset.embedUrl;
+        iframe.title = media.dataset.title || 'Google Maps';
+        iframe.tabIndex = -1;
+        media.insertBefore(iframe, media.querySelector('.place-media-badge'));
+      }
+    });
+  });
+}
+
+function applyTravelMetadata() {
+  places.forEach(p => {
+    const detail = placeDetails[p.id] || {};
+    p.anchor = `place-${p.id}`;
+    p.query = detail.query || `${p.name} ${p.region === 'phanrang' ? 'Phan Rang Ninh Thuận' : 'Đà Lạt'}`;
+    p.coords = detail.coords;
+  });
+
+  hotels.forEach(h => {
+    const detail = hotelDetails[h.id] || {};
+    h.anchor = `hotel-${h.id}`;
+    h.query = detail.query || `${h.name} ${h.region === 'phanrang' ? 'Ninh Thuận' : 'Đà Lạt'}`;
+    h.coords = detail.coords;
+  });
+}
+
+applyTravelMetadata();
+
 const itinerary = [
-  { day:1, title:'TP.HCM → Phan Rang', slots:{ morning:'Khởi hành 5:30–6h · Cao tốc LT–DG → QL1', noon:'Nghỉ Dầu Giây / Phan Thiết (mỗi ~2h)', evening:'Ninh Chữ tắm biển nhẹ · Ăn hải sản · Nhận phòng' }},
+  { day:1, title:'TP.HCM → Phan Rang', slots:{ morning:'Khởi hành 5:30–6h · Cao tốc LT–DG → QL1', noon:'Nghỉ Dầu Giây / Phan Thiết (mỗi ~2h)', evening:'P1 Ninh Chữ tắm biển nhẹ · Ăn hải sản · Nhận phòng H-P1/H-P2' }},
   { day:2, title:'Khám phá Phan Rang', slots:{ morning:'P2 Đồng cừu An Hòa → P3 Vườn nho Thái An', noon:'Nghỉ khách sạn (tránh nắng 35°C)', evening:'P4 Vĩnh Hy tàu kính HOẶC B-P1 Hang Rái HOẶC P5 Tháp Po Klong Garai' }},
-  { day:3, title:'Phan Rang → Đà Lạt', slots:{ morning:'9h khởi hành · QL27 đèo Ngoạn Mục (2.5–3h) · Thuốc say xe trước 30p', noon:'Nhận phòng Đà Lạt · Nghỉ trưa bé', evening:'D4 Quảng trường Lâm Viên / Hồ Xuân Hương' }},
+  { day:3, title:'Phan Rang → Đà Lạt', slots:{ morning:'9h khởi hành · QL27 đèo Ngoạn Mục (2.5–3h) · Thuốc say xe trước 30p', noon:'Nhận phòng H-D1/H-D2/H-D3 · Nghỉ trưa bé', evening:'D4 Quảng trường Lâm Viên / Hồ Xuân Hương' }},
   { day:4, title:'Đà Lạt cho bé', slots:{ morning:'D1 ZooDoo hoặc D2 Puppy Farm/Chika → D3 Vườn dâu tây', noon:'Nghỉ khách sạn (block nghỉ bắt buộc)', evening:"B-D4 Dalat Wonderland nếu mưa lớn · B-D1 C'KidZone nếu cần trong nhà" }},
   { day:5, title:'Đà Lạt → TP.HCM', slots:{ morning:'Sáng sớm QL20 · Đèo Bảo Lộc (không đi tối)', noon:'Ăn trưa Bảo Lộc / Madagui', evening:'Về TP.HCM chiều/tối' }},
 ];
@@ -628,8 +1037,56 @@ const risks = [
 const checklist = {
   'Xe': ['Kiểm tra lốp, phanh, dầu, nước làm mát','Ghế car seat cho bé 4 tuổi','Bơm lốp đủ áp suất','Bộ sửa lốp / cái kích','ePass / tiền BOT ~200K'],
   'Bé': ['Thuốc say xe, hạ sốt (liều bác sĩ)','Túi ói, khăn ướt','Đồ chơi, tablet + tai nghe','Snack, nước, sữa','Kem chống nắng SPF50+, nón','Áo mưa + áo khoác Đà Lạt'],
-  'Đặt trước': ['KS Phan Rang 1 đêm – gần Ninh Chữ','KS Đà Lạt 2 đêm – có sân chơi','Tour Vĩnh Hy (nếu đi)','Check mở cửa ZooDoo, Wonderland','Đặt slot ZooDoo 09:00–10:00','Check thời tiết QL27/đèo Ngoạn Mục trong 24h trước khi đi'],
+  'Đặt trước': ['KS Phan Rang 1 đêm – Hoàn Mỹ hoặc TTC (Ninh Chữ)','KS Đà Lạt 2 đêm – Saphir / Mơ Stay / Wonder','Hỏi chính sách bé 4 tuổi + parking','Tour Vĩnh Hy (nếu đi)','Check mở cửa ZooDoo, Wonderland','Đặt slot ZooDoo 09:00–10:00','Check thời tiết QL27/đèo Ngoạn Mục trong 24h trước khi đi'],
 };
+
+function renderActionLinks(item, kind = 'place') {
+  const mapsLabel = kind === 'hotel' ? 'Google Maps' : 'Google Maps';
+  const reviewLabel = kind === 'hotel' ? 'Review / giá phòng' : 'Tìm review';
+  return `
+    <div class="card-actions">
+      <a class="action-link" href="${googleMapsUrl(item.query)}" target="_blank" rel="noopener">📍 ${mapsLabel}</a>
+      <a class="action-link" href="${googleSearchUrl(item.query + ' review')}" target="_blank" rel="noopener">🔎 ${reviewLabel}</a>
+    </div>
+  `;
+}
+
+function getItemById(id) {
+  return places.find(p => p.id === id) || hotels.find(h => h.id === id) || routePoints[id];
+}
+
+function getAnchorForId(id) {
+  const item = getItemById(id);
+  if (!item) return '';
+  if (item.anchor) return item.anchor;
+  return `map-${id}`;
+}
+
+function linkifyRefs(text) {
+  const ids = [...places.map(p => p.id), ...hotels.map(h => h.id)]
+    .sort((a, b) => b.length - a.length);
+
+  return ids.reduce((html, id) => {
+    const item = getItemById(id);
+    const targetTab = id.startsWith('H-') ? 'hotels' : 'places';
+    const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = new RegExp(`(^|[^A-Z0-9-])(${escaped})(?![A-Z0-9-])`, 'g');
+    return html.replace(pattern, `$1<a class="timeline-ref" href="#${item.anchor}" data-target-tab="${targetTab}">$2</a>`);
+  }, text);
+}
+
+function resetFilter(target) {
+  const container = document.querySelector(`.filters[data-target="${target}"]`);
+  if (!container) return;
+  container.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.filter === 'all');
+  });
+}
+
+function activateTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+}
 
 // Render places
 function renderPlaces(filter = 'all') {
@@ -640,7 +1097,8 @@ function renderPlaces(filter = 'all') {
     if (filter === 'backup') return p.type === 'backup';
     return p.region === filter;
   }).map(p => `
-    <article class="place-card" data-type="${p.type}" data-region="${p.region}">
+    <article class="place-card" id="${p.anchor}" data-type="${p.type}" data-region="${p.region}">
+      ${renderPlaceMedia(p)}
       <div class="place-header ${p.region}">
         <div>
           <div class="place-name">${p.id} · ${p.name}</div>
@@ -655,8 +1113,52 @@ function renderPlaces(filter = 'all') {
         <div class="pros"><h4>✓ Ưu điểm</h4><ul>${p.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div>
         <div class="cons"><h4>✗ Nhược điểm</h4><ul>${p.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       </div>
+      ${renderActionLinks(p)}
     </article>
   `).join('');
+  setupPlaceMediaFallbacks(grid);
+}
+
+function renderHotelCombos() {
+  document.getElementById('hotel-combos').innerHTML = hotelCombos.map((c, i) => `
+    <div class="hotel-combo-card${i === 0 ? ' recommended' : ''}">
+      <div class="combo-tag">${c.tag}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+    </div>
+  `).join('');
+}
+
+function renderHotels(filter = 'all') {
+  const grid = document.getElementById('hotels-grid');
+  grid.innerHTML = hotels.filter(h => {
+    if (filter === 'all') return true;
+    if (filter === 'priority') return h.type === 'priority';
+    if (filter === 'backup') return h.type === 'backup';
+    return h.region === filter;
+  }).map(h => `
+    <article class="place-card" id="${h.anchor}" data-type="${h.type}" data-region="${h.region}">
+      ${renderPlaceMedia(h)}
+      <div class="place-header ${h.region}">
+        <div>
+          <div class="place-name">${h.id} · ${h.name}</div>
+          <div class="place-meta">${h.nights} · ${h.price} · ${h.region === 'phanrang' ? 'Phan Rang' : 'Đà Lạt'}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;align-items:flex-end">
+          <span class="badge ${h.type}">${h.type === 'priority' ? '⭐ Ưu tiên' : '🔄 Backup'}</span>
+          <span class="badge time">${h.signal}</span>
+        </div>
+      </div>
+      <div class="hotel-meta-row">${h.meta.map(m => `<span>${m}</span>`).join('')}</div>
+      ${renderActionLinks(h, 'hotel')}
+      <div class="pros-cons">
+        <div class="pros"><h4>✓ Ưu điểm</h4><ul>${h.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="cons"><h4>✗ Nhược điểm</h4><ul>${h.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      </div>
+      <div class="hotel-fit"><strong>Khớp plan:</strong> ${h.fit}</div>
+    </article>
+  `).join('');
+  setupPlaceMediaFallbacks(grid);
 }
 
 // Render itinerary
@@ -666,12 +1168,27 @@ function renderItinerary() {
       <div class="day-label">Ngày ${d.day}</div>
       <div class="day-title">${d.title}</div>
       <div class="day-slots">
-        <div class="day-slot morning"><strong>Sáng</strong>${d.slots.morning}</div>
-        <div class="day-slot noon"><strong>Trưa (nghỉ)</strong>${d.slots.noon}</div>
-        <div class="day-slot evening"><strong>Chiều / Tối</strong>${d.slots.evening}</div>
+        <div class="day-slot morning"><strong>Sáng</strong>${linkifyRefs(d.slots.morning)}</div>
+        <div class="day-slot noon"><strong>Trưa (nghỉ)</strong>${linkifyRefs(d.slots.noon)}</div>
+        <div class="day-slot evening"><strong>Chiều / Tối</strong>${linkifyRefs(d.slots.evening)}</div>
       </div>
     </div>
   `).join('');
+
+  document.querySelectorAll('.timeline-ref').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const targetTab = link.dataset.targetTab;
+      activateTab(targetTab);
+      resetFilter(targetTab);
+      if (targetTab === 'hotels') renderHotels('all');
+      else renderPlaces('all');
+      requestAnimationFrame(() => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+    });
+  });
 }
 
 // Render risks
@@ -721,26 +1238,177 @@ function renderChecklist() {
 // Tabs
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    activateTab(btn.dataset.tab);
   });
 });
 
-// Filters
-document.querySelectorAll('.filter-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    renderPlaces(chip.dataset.filter);
+// Filters (scoped per tab)
+document.querySelectorAll('.filters').forEach(container => {
+  container.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      container.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      if (container.dataset.target === 'hotels') renderHotels(chip.dataset.filter);
+      else renderPlaces(chip.dataset.filter);
+    });
   });
 });
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('[data-map-anchor]');
+  if (!link) return;
+  event.preventDefault();
+  const targetTab = link.dataset.targetTab;
+  activateTab(targetTab);
+  resetFilter(targetTab);
+  if (targetTab === 'hotels') renderHotels('all');
+  else renderPlaces('all');
+  requestAnimationFrame(() => {
+    const target = document.getElementById(link.dataset.mapAnchor);
+    if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+let tripMap;
+let activeDay = 1;
+let mapLayers = [];
+
+function getRoutePoint(id) {
+  const item = getItemById(id);
+  if (!item || !item.coords) return null;
+  return {
+    id,
+    name: item.name,
+    query: item.query,
+    coords: item.coords,
+    anchor: item.anchor,
+    type: id.startsWith('H-') ? 'hotel' : 'place',
+  };
+}
+
+function markerPopup(point) {
+  const internalLink = point.anchor
+    ? `<br><a class="inline-link" href="#${point.anchor}" data-map-anchor="${point.anchor}" data-target-tab="${point.type === 'hotel' ? 'hotels' : 'places'}">Xem block chi tiết</a>`
+    : '';
+  return `<strong>${point.id} · ${point.name}</strong><br><a class="inline-link" href="${googleMapsUrl(point.query || point.name)}" target="_blank" rel="noopener">Mở Google Maps</a>${internalLink}`;
+}
+
+function clearMapLayers() {
+  mapLayers.forEach(layer => layer.remove());
+  mapLayers = [];
+}
+
+function renderMapPointControls(route) {
+  const controls = document.getElementById('map-point-controls');
+  controls.innerHTML = route.ids.map(id => {
+    const point = getRoutePoint(id);
+    if (!point) return '';
+    return `
+      <label class="map-toggle">
+        <input type="checkbox" value="${id}" checked>
+        <span>${point.id} · ${point.name}</span>
+      </label>
+    `;
+  }).join('');
+
+  controls.querySelectorAll('input').forEach(input => {
+    input.addEventListener('change', updateMapRoute);
+  });
+}
+
+function updateMapRoute() {
+  if (!tripMap) return;
+  const color = dayColors[activeDay] || '#0ea5e9';
+  const selectedIds = [...document.querySelectorAll('#map-point-controls input:checked')].map(input => input.value);
+  const points = selectedIds.map(getRoutePoint).filter(Boolean);
+
+  clearMapLayers();
+
+  points.forEach(point => {
+    const marker = L.circleMarker(point.coords, {
+      radius: 8,
+      color,
+      weight: 3,
+      fillColor: '#ffffff',
+      fillOpacity: 0.95,
+    }).addTo(tripMap).bindPopup(markerPopup(point));
+    mapLayers.push(marker);
+  });
+
+  if (points.length > 1) {
+    const line = L.polyline(points.map(p => p.coords), {
+      color,
+      weight: 5,
+      opacity: 0.82,
+      dashArray: activeDay === 2 || activeDay === 4 ? '8 8' : null,
+    }).addTo(tripMap);
+    mapLayers.push(line);
+  }
+
+  if (points.length) {
+    tripMap.fitBounds(points.map(p => p.coords), { padding:[28, 28], maxZoom:12 });
+  }
+
+  document.querySelectorAll('[data-map-anchor]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const targetTab = link.dataset.targetTab;
+      activateTab(targetTab);
+      resetFilter(targetTab);
+      if (targetTab === 'hotels') renderHotels('all');
+      else renderPlaces('all');
+      requestAnimationFrame(() => {
+        const target = document.getElementById(link.dataset.mapAnchor);
+        if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+    });
+  });
+}
+
+function selectMapDay(day) {
+  activeDay = day;
+  const route = dayRoutes.find(r => r.day === day) || dayRoutes[0];
+  document.querySelectorAll('.map-day-btn').forEach(btn => {
+    const isActive = Number(btn.dataset.day) === day;
+    btn.classList.toggle('active', isActive);
+    btn.style.background = isActive ? dayColors[day] : 'white';
+    btn.style.borderColor = isActive ? dayColors[day] : 'var(--border)';
+  });
+  renderMapPointControls(route);
+  updateMapRoute();
+}
+
+function initTripMap() {
+  const fallback = document.getElementById('map-fallback');
+  if (!window.L) {
+    fallback.style.display = 'block';
+    return;
+  }
+
+  tripMap = L.map('trip-map', { scrollWheelZoom:false }).setView([11.42, 108.10], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap contributors',
+  }).addTo(tripMap);
+
+  document.getElementById('map-day-controls').innerHTML = dayRoutes.map(route => `
+    <button class="map-day-btn" data-day="${route.day}" type="button">Ngày ${route.day}</button>
+  `).join('');
+
+  document.querySelectorAll('.map-day-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectMapDay(Number(btn.dataset.day)));
+  });
+
+  selectMapDay(1);
+}
 
 renderPlaces();
+renderHotelCombos();
+renderHotels();
 renderItinerary();
 renderRisks();
 renderChecklist();
+initTripMap();
 </script>
 </body>
 </html>

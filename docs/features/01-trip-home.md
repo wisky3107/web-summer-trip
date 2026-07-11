@@ -1,0 +1,40 @@
+# 01 — Trip home
+
+## Purpose
+
+Single public page at `/` showing the family trip plan: hero, route overview, July weather, verification notes, 5N4Đ itinerary, place/hotel summaries, road risks, and checklist summary.
+
+## User-facing behavior
+
+1. Open `/`.
+2. Scroll mobile-first sections in Vietnamese.
+3. Read day blocks and priority/backup summaries (no filters yet — Slice 2).
+
+## Entry points
+
+- URL: `/`
+- Layout: `src/app/layout.tsx` (`lang="vi"`)
+
+## Owning files
+
+| File | Role |
+|------|------|
+| `src/app/page.tsx` | Page composition |
+| `src/shared/trip-data.ts` | Typed static content |
+| `src/app/globals.css` | Tailwind import + page atmosphere |
+
+## Data ownership
+
+Static exports from `trip-data.ts`. No client fetch in Slice 1. No Google Places images yet.
+
+## Dependencies
+
+- Next.js App Router, React 19, Tailwind CSS v4
+- Does not import features/services yet
+
+## Planned follow-ups
+
+- Places/hotels tabs + filters
+- `/api/place-image` Next route
+- Leaflet day map
+- Checklist localStorage

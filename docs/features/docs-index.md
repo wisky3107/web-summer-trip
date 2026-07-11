@@ -1,0 +1,8 @@
+# Feature docs index
+
+Discovery map for agent scope. Read this first, then the linked feature doc.
+
+| Doc | Feature | Route / entry | Owning files |
+|-----|---------|---------------|--------------|
+| [00-project-overview.md](./00-project-overview.md) | Project purpose & layers | — | `PROJECT_BRIEF.md`, `ARCHITECTURE.md` |
+| [01-trip-home.md](./01-trip-home.md) | Trip planner home (Slice 1) | `/` | `src/app/page.tsx`, `src/shared/trip-data.ts` |
