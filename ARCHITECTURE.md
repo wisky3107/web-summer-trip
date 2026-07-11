@@ -23,7 +23,8 @@ shared       → (nothing)
 | catalog | shared | Full Place/Hotel catalog + Maps link helpers | `places`, `hotels`, `googleMapsUrl` | — |
 | placeCoords | shared | Lat/lng + image/embed URL helpers | `coordsById`, `placeImageApiUrl` | — |
 | placeImage | services | Google Places photo proxy (API key server-only) | `GET /api/place-image` | — |
-| TripMap | features | _(planned)_ Leaflet map by day | `TripMap` | shared |
+| TripMap | features | Leaflet day map + point toggles (CDN) | `TripMap` | shared |
+| routeData | shared | Day routes, waypoints, point lookup | `dayRoutes`, `getRoutePoint` | catalog, placeCoords |
 
 ## Cross-module communication
 

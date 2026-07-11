@@ -1,3 +1,4 @@
+import { TripMap } from "@/features/map/TripMap";
 import { PlacesHotelsBrowser } from "@/features/places/PlacesHotelsBrowser";
 import {
   checklistSummary,
@@ -44,6 +45,8 @@ export default function Home() {
           ưu tiên hoạt động ngoài trời buổi sáng.
         </p>
       </section>
+
+      <TripMap />
 
       <section className="grid gap-4 md:grid-cols-2">
         {weatherCards.map((card) => (
