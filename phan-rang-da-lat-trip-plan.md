@@ -2,7 +2,7 @@
 
 > Gia đình: 2 vợ chồng + bé 4 tuổi | Phương tiện: xe hơi riêng  
 > Nguồn: last30days v3.11.1 (11/06–11/07/2026) + kiểm chứng web  
-> Cập nhật: 11/07/2026
+> Cập nhật: 11/07/2026, verify bổ sung lần 2
 
 ---
 
@@ -35,6 +35,20 @@ TP.HCM → Phan Rang (biển, nắng) → Đà Lạt (mát, mưa chiều) → TP
 - **Block nghỉ trưa** bắt buộc (1.5–2 giờ)
 - Hoạt động ngoài trời **buổi sáng**; chiều Đà Lạt dự phòng trong nhà
 - Chọn khách sạn có **sân/khoảng chơi rộng** cho bé
+
+### Verify bổ sung 11/07/2026
+
+Lượt kiểm tra lại bằng `last30days` có query plan riêng và các nguồn web 2026 xác nhận phần lớn plan cũ vẫn hợp lý. Các điểm cần chỉnh:
+
+| Nội dung | Kết luận sau verify | Tác động lên plan |
+|----------|---------------------|-------------------|
+| **Phan Rang / Vĩnh Hy tháng 7** | Tháng 6–8 là mùa hè đẹp: nắng, biển tương đối êm, hợp tắm biển/tàu đáy kính. | Giữ **Vịnh Vĩnh Hy** là điểm ưu tiên, nhưng vẫn check gió/sóng trước khi đặt cano. |
+| **Hang Rái** | Cảnh đẹp nhưng đá trơn và mép đá nguy hiểm cho trẻ nhỏ. | Giữ ở nhóm **backup**, không xếp là điểm chính nếu bé hiếu động. |
+| **ZooDoo** | Trang chính ghi địa chỉ QL27C, Đạ Nhim, cách Đà Lạt khoảng **35 km**, tour 90–120 phút, giờ 08:00–18:00, tour đầu 09:00. | Sửa khoảng cách từ ~20 km thành **~34–35 km**; nên đặt vé/slot giờ trước. |
+| **Puppy Farm / Chika / Mongo** | Gần trung tâm hơn ZooDoo trong nhiều trường hợp; mùa mưa nên đi buổi sáng. | Nếu gia đình muốn ít chạy xe hơn, ưu tiên Puppy Farm/Chika thay ZooDoo. |
+| **Dalat Wonderland** | Có mái che và phân khu trong nhà như lâu đài băng giá/khu VR, phù hợp khi mưa. | Nâng thành **backup mưa mạnh nhất**, có thể thay buổi chiều Ngày 4. |
+| **Đèo Ngoạn Mục / QL27** | Có tin mưa lớn làm cây đổ chắn đường; mùa mưa có rủi ro cây ngã, sạt lở, nước tràn. | Thêm rủi ro **cây đổ/tạm ngưng lưu thông**; cần check thời tiết trước khi lên đèo. |
+| **Đèo Bảo Lộc / QL20** | Đèo Bảo Lộc thực tế khoảng **10 km**, nhiều cua gắt, xe tải nhiều, có nguy cơ sạt lở mùa mưa. | Sửa mô tả “40 km đèo” thành “~10 km đèo, nhiều cua gắt”. |
 
 ---
 
@@ -83,7 +97,7 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 | B-D1 | **C'KidZone** | ZooDoo / nông trại | Mưa sáng; khu vui chơi trong nhà trung tâm |
 | B-D2 | **Delight Park** | Nông trại ngoài trời | Mưa hoặc bé đã mệt ngoài trời |
 | B-D3 | **Dang Dan Cafe & Kids House** | Hoạt động sáng | Mưa nhẹ; bé chơi, bố mẹ uống cà phê |
-| B-D4 | **Dalat Wonderland** | Nhiều điểm rời | Gom trò chơi một chỗ; 53K views TikTok |
+| B-D4 | **Dalat Wonderland** | Nhiều điểm rời | Backup mưa mạnh: có mái che, khu trong nhà, gom nhiều trò một chỗ |
 | B-D5 | **GO! Đà Lạt / BigFun** | Quảng trường | Mưa chiều; trò chơi trong nhà |
 | B-D6 | **Fresh Garden / Làng Cổ Tích** | Vườn dâu | Mưa sáng; cảnh đẹp, ít vận động mạnh |
 | B-D7 | **Frenzy Farm** | ZooDoo | ZooDoo đông / hết vé |
@@ -146,10 +160,10 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 #### D1 – ZooDoo
 | Ưu điểm | Nhược điểm |
 |---------|------------|
-| Bé cho cừu/hươu/lạc đà ăn trực tiếp | Xa trung tâm (~20 km), cần xe |
+| Bé cho cừu/hươu/lạc đà ăn trực tiếp | Xa trung tâm (~34–35 km), cần xe |
 | Không gian rộng, cỏ xanh | Mưa sáng → bùn, thú ít ra ngoài |
 | Phong cách Úc, sạch sẽ | Vé + thức ăn thú tính riêng |
-| Top lựa chọn cho bé 4 tuổi | Cuối tuần đông |
+| Top lựa chọn cho bé 4 tuổi; tour 90–120 phút có zookeeper dẫn | Cuối tuần đông, nên đặt slot trước |
 
 #### D2 – Puppy Farm / Mongo Land / Chika Farm
 | Ưu điểm | Nhược điểm |
@@ -189,8 +203,8 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 #### B-D4 – Dalat Wonderland (backup gom điểm)
 | Ưu điểm | Nhược điểm |
 |---------|------------|
-| Một nơi – nhiều trò (53K views TikTok) | Vé combo đắt |
-| Có cả trong nhà + ngoài trời | Xa trung tâm |
+| Một nơi – nhiều trò; có mái che và phân khu trong nhà | Vé combo đắt |
+| Phù hợp khi mưa: lâu đài băng giá, khu VR, nhà hàng/chỗ trú | Xa trung tâm |
 | Tiện khi bé mệt di chuyển nhiều | Cuối tuần xếp hàng dài |
 
 ---
@@ -219,7 +233,8 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 | **Sương mù / mưa đèo** | Cao | Tầm nhìn <50m, đặc biệt chiều | **Không đi sau 16h**; bật đèn; gạt mưa tốt |
 | **Xe tải hàng / xe khách lớn** | Cao | Đèo hẹp, xe lớn chiếm làn | Nhường đường; không vượt khi cua |
 | **Bé ói trên đèo** | Cao | Quấy khóc + say xe kết hợp | Túi nilon; khăn ướt; nghỉ 15 phút giữa đèo |
-| **Đường xấu / sạt lở** | Trung bình | Mùa mưa → đá lăn, nước tràn | Kiểm tra thời tiết; đi chậm đoạn có biển báo sạt lở |
+| **Cây đổ / sạt lở / nước tràn** | Cao | Mưa lớn từng làm cây đổ chắn QL27, nguy cơ tạm ngưng lưu thông | Check thời tiết và tin giao thông trước khi đi; tránh ngày mưa lớn |
+| **Đường xấu / đá dăm cục bộ** | Trung bình | Một số đoạn cua có đá dăm, đường trơn | Đi chậm, không ôm cua sát mép đường |
 | **Hết xăng giữa đèo** | Trung bình | Ít cây xăng trên QL27 | Đổ đầy trước khi lên đèo; cây xăng Phan Rang |
 | **Lạnh đột ngột cho bé** | Trung bình | 36°C Phan Rang → 18°C đèo | Áo khoác mỏng trong xe cho bé |
 
@@ -229,11 +244,12 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 
 | Rủi ro | Mức độ | Chi tiết | Cách phòng tránh |
 |--------|--------|----------|------------------|
-| **Đèo Bảo Lộc – cua gấp, dốc** | **Rất cao** | 40 km đèo, giới hạn 40–60 km/h | Xuất phát sáng sớm; **không đi tối** |
+| **Đèo Bảo Lộc – cua gấp, dốc** | **Rất cao** | Đoạn đèo khoảng 10 km nhưng nhiều cua gắt, xe tải nhiều, giới hạn 40–60 km/h | Xuất phát sáng sớm; **không đi tối** |
 | **Sương mù buổi sáng sớm** | Cao | 5–8h sương dày trên đèo | Chờ 8–9h nếu sương dày; bật đèn sương mù |
 | **Mưa + đường trơn** | Cao | Mùa mưa T7 → trơn, thủy lực kém | Lốp còn hạn; đi 40 km/h trên đèo mưa |
-| **Camera phạt nguội** | Cao | ~43 camera toàn tuyến (cao tốc + QL20) | App cảnh báo; tuân tốc độ |
+| **Camera phạt nguội / camera an toàn** | Cao | Nhiều camera toàn tuyến; có camera tại các khúc cua nguy hiểm | App cảnh báo; tuân tốc độ, không lấn làn |
 | **Xe tải đèo Bảo Lộc** | Cao | Xe nặng leo dốc chậm, xuống dốc mất phanh | Không đi sát đuôi xe tải |
+| **Rà phanh liên tục** | Cao | Đèo dốc dễ nóng/cháy phanh nếu chỉ rà phanh | Dùng số thấp (L/2/3) để hãm bằng động cơ |
 | **Bé mệt ngày về** | Trung bình | Ngày thứ 5, bé đã mệt tích lũy | Cho bé ngủ sớm tối trước; mang gối/ chăn quen |
 | **Kẹt xe Madagui / Đức Trọng** | Trung bình | Điểm nghỉ trưa phổ biến | Ăn trưa sớm 11h hoặc muộn 13h30 |
 
@@ -250,6 +266,7 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 | **Lạnh/hypothermia bé ở Đà Lạt** | Trung bình | Áo khoác + tất dài; nhiệt độ 15°C ban đêm |
 | **Mùa cao điểm T6–8** | Trung bình | Phòng/khách sạn đắt, đông; đặt trước 1 tuần |
 | **Điểm tham quan đóng cửa** | Trung bình | Một số điểm Đà Lạt có thông báo thay đổi (TikTok @ngocnudalat) – check trước ngày đi |
+| **Nhiễu thông tin social** | Trung bình | Lượt verify mới có nhiễu X do từ khóa “lich” trùng tên riêng quốc tế | Ưu tiên tín hiệu on-topic từ TikTok/YouTube/web; không dùng kết quả off-topic để quyết định |
 
 ---
 
@@ -260,7 +277,7 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 | **1** | TP.HCM → Phan Rang (5.5–7h) | Nghỉ trên đường | Ninh Chữ tắm biển nhẹ; ăn hải sản |
 | **2** | P2 Đồng cừu + P3 Vườn nho | Nghỉ khách sạn | P4 Vĩnh Hy **hoặc** B-P1 Hang Rái **hoặc** P5 Tháp |
 | **3** | Phan Rang → Đà Lạt (đèo NM, 2.5–3h) | Nghỉ khách sạn | D4 Quảng trường Lâm Viên |
-| **4** | D1 ZooDoo + D3 Vườn dâu | Nghỉ khách sạn | B-D1 C'KidZone **nếu mưa** |
+| **4** | D1 ZooDoo **hoặc** D2 Puppy Farm/Chika + D3 Vườn dâu | Nghỉ khách sạn | B-D4 Dalat Wonderland **nếu mưa lớn** hoặc B-D1 C'KidZone **nếu chỉ cần chơi trong nhà** |
 | **5** | Đà Lạt → TP.HCM (đèo BL, 6–7h) | Ăn Bảo Lộc/Madagui | Về nhà |
 
 **Rút gọn 4N3Đ:** Ngày 1 tới Phan Rang chiều → Ngày 2 sáng chơi Phan Rang, chiều lên Đà Lạt → 2 đêm Đà Lạt.
@@ -289,6 +306,8 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 - [ ] Khách sạn Đà Lạt (2 đêm) – có sân/khoảng chơi
 - [ ] Tour Vĩnh Hy (nếu đi) – hỏi giá trước
 - [ ] Check mở cửa ZooDoo, Dalat Wonderland
+- [ ] Đặt slot ZooDoo trước (ưu tiên tour 09:00–10:00)
+- [ ] Check thời tiết QL27/đèo Ngoạn Mục trong 24h trước khi đi
 
 ---
 
@@ -296,7 +315,8 @@ Dùng khi: mưa, bé mệt, điểm chính đóng cửa, hoặc nắng quá gắ
 
 - last30days v3.11.1 research (11/06–11/07/2026): TikTok, Instagram, YouTube, Reddit, X
 - Raw file: `~/Documents/Last30Days/du-lich-phan-rang-va-da-lat-mua-nay-gia-dinh-raw-v3.md`
-- Web: VnExpress, VinWonders, Thích Đà Lạt, Vietmap Live Pro 2026, Vexere
+- Verify raw file lần 2: `~/Documents/Last30Days/du-lich-phan-rang-da-lat-gia-dinh-tre-nho-xe-hoi-raw-verify-v3.md`
+- Web: VnExpress, VinWonders, Thích Đà Lạt, VOV, Thanh Niên, ZooDoo, Vexere, Vietmap/nguồn lái xe QL20
 
 ---
 

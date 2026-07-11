@@ -405,7 +405,7 @@
       <span class="hero-tag">5N4Đ</span>
       <span class="hero-tag">~730 km</span>
       <span class="hero-tag">Xe hơi riêng</span>
-      <span class="hero-tag">Cập nhật 11/07/2026</span>
+      <span class="hero-tag">Cập nhật 11/07/2026 · verify lần 2</span>
     </div>
   </div>
 </header>
@@ -416,7 +416,7 @@
     <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">ngày gợi ý</div></div>
     <div class="stat-card"><div class="stat-value">10</div><div class="stat-label">điểm ưu tiên</div></div>
     <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">điểm backup</div></div>
-    <div class="stat-card"><div class="stat-value">18</div><div class="stat-label">rủi ro đường</div></div>
+    <div class="stat-card"><div class="stat-value">22</div><div class="stat-label">rủi ro đường</div></div>
   </div>
 
   <!-- Route -->
@@ -446,6 +446,25 @@
         <h3>Đà Lạt · Mùa mưa</h3>
         <div class="weather-temp">15–24°C</div>
         <p>Sáng khô/sương mù. Chiều mưa rào ngắn. Mang áo khoác + ô cho bé.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verification -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">✅</span> Verify bổ sung 11/07/2026</h2>
+    <div class="weather-row">
+      <div class="weather-card phanrang">
+        <h3>Phan Rang / Vĩnh Hy</h3>
+        <p>Verify lần 2 xác nhận tháng 6–8 là mùa đẹp: nắng, biển tương đối êm, hợp Ninh Chữ, Vĩnh Hy và tàu đáy kính. Hang Rái vẫn giữ ở nhóm backup vì đá trơn, không phù hợp nếu bé hiếu động.</p>
+      </div>
+      <div class="weather-card dalat">
+        <h3>Đà Lạt cho bé</h3>
+        <p>ZooDoo cách trung tâm khoảng 34–35 km, tour 90–120 phút, nên đặt slot trước. Puppy Farm/Chika gần hơn trong nhiều lịch trình. Dalat Wonderland được nâng thành backup mưa mạnh nhờ mái che và khu trong nhà.</p>
+      </div>
+      <div class="weather-card">
+        <h3>Rủi ro đường xe hơi</h3>
+        <p>Đèo Ngoạn Mục cần thêm cảnh báo cây đổ/sạt lở/nước tràn khi mưa lớn. Đèo Bảo Lộc thực tế khoảng 10 km nhưng nhiều cua gắt, xe tải nhiều; dùng số thấp, không rà phanh liên tục.</p>
       </div>
     </div>
   </section>
@@ -521,9 +540,15 @@ const places = [
   { id:'B-P3', name:'Đồi cát Nam Cương', region:'phanrang', type:'backup', time:'Sáng sớm', category:'Cảnh',
     pros:['Bé thích cát/trượt','Cảnh sa mạc độc đáo','Chụp ảnh đẹp','Trải nghiệm khác biệt'],
     cons:['Nắng cực gắt 10–11h','Cát nóng chân bé','Xa trung tâm','Không có bóng mát nhiều'] },
+  { id:'B-P4', name:'Cà phê ven biển Phan Rang', region:'phanrang', type:'backup', time:'Trưa / nắng gắt', category:'Cafe',
+    pros:['Có chỗ mát tránh nắng','Bố mẹ nghỉ, bé hồi sức','View biển thư giãn','Dễ thay cho hoạt động ngoài trời'],
+    cons:['Không phải điểm trải nghiệm chính','Cần chọn quán rộng, ít khói thuốc','Giờ trưa đông khách','Bé dễ chán nếu ngồi lâu'] },
+  { id:'B-P5', name:'Chùa Long Sơn Cổ Tự', region:'phanrang', type:'backup', time:'Chiều mát', category:'Văn hóa',
+    pros:['Yên tĩnh, ít đi bộ','Thay thế Tháp Po Klong Garai','Phù hợp khi muốn nhẹ nhàng','Không quá xa trung tâm'],
+    cons:['Ít hoạt động cho bé','Cần giữ trật tự','Không phù hợp nếu bé đang hiếu động','Thời gian tham quan ngắn'] },
   { id:'D1', name:'ZooDoo', region:'dalat', type:'priority', time:'Sáng', category:'Nông trại thú',
-    pros:['Bé cho cừu/hươu/lạc đà ăn','Không gian rộng, cỏ xanh','Top lựa chọn bé 4 tuổi','Phong cách Úc sạch sẽ'],
-    cons:['Xa trung tâm ~20 km','Mưa → bùn, thú ít ra','Vé + thức ăn thú riêng','Cuối tuần đông'] },
+    pros:['Bé cho cừu/hươu/lạc đà ăn','Không gian rộng, cỏ xanh','Tour 90–120 phút có zookeeper dẫn','Phong cách Úc sạch sẽ'],
+    cons:['Xa trung tâm ~34–35 km','Mưa → bùn, thú ít ra','Vé + thức ăn thú riêng','Cuối tuần đông, nên đặt slot'] },
   { id:'D2', name:'Puppy Farm / Mongo Land', region:'dalat', type:'priority', time:'Sáng', category:'Nông trại thú',
     pros:['Alpaca, cừu, chó – bé thích','Nhiều lựa chọn thay ZooDoo','Không gian rộng','Content đẹp'],
     cons:['Chất lượng khác nhau','Một số farm xa, đèo','Giá vé + combo thú','Cần xe riêng'] },
@@ -546,21 +571,24 @@ const places = [
     pros:['Bé chơi, bố mẹ uống cà phê','Không gian yên tĩnh','Phù hợp mưa nhẹ','Menu phong phú'],
     cons:['Không gian nhỏ hơn KidZone','Giới hạn tuổi trò chơi','Đông cuối tuần','Không phải điểm tham quan chính'] },
   { id:'B-D4', name:'Dalat Wonderland', region:'dalat', type:'backup', time:'Cả ngày', category:'Khu vui chơi',
-    pros:['Một nơi – nhiều trò (53K views TT)','Gom điểm khi bé mệt','Có trong nhà + ngoài trời','Tiện gia đình'],
-    cons:['Vé combo đắt','Xa trung tâm','Xếp hàng cuối tuần','Mưa → một số trò đóng'] },
+    pros:['Một nơi – nhiều trò','Có mái che và khu trong nhà','Backup mưa mạnh nhất','Có nhà hàng/chỗ trú khi mưa'],
+    cons:['Vé combo đắt','Xa trung tâm','Xếp hàng cuối tuần','Một số trò ngoài trời vẫn phụ thuộc thời tiết'] },
   { id:'B-D5', name:'GO! Đà Lạt / BigFun', region:'dalat', type:'backup', time:'Mưa chiều', category:'Vui chơi trong nhà',
     pros:['Ngay trung tâm','Mua sắm + chơi','Điều hòa, mát','Không cần xe xa'],
     cons:['Ồn, đông','Vé tính theo trò','Không phải trải nghiệm thiên nhiên','Bé dễ quá phấn khích'] },
   { id:'B-D6', name:'Fresh Garden / Làng Cổ Tích', region:'dalat', type:'backup', time:'Mưa sáng', category:'Cảnh',
     pros:['Cảnh đẹp, ít vận động mạnh','Phù hợp mưa sáng','Chụp ảnh gia đình','Thay vườn dâu'],
     cons:['Bé dễ chán nếu không thích chụp ảnh','Vé vào cửa','Một số khu đông','Không tương tác thú'] },
+  { id:'B-D7', name:'Frenzy Farm', region:'dalat', type:'backup', time:'Sáng', category:'Nông trại thú',
+    pros:['Có cừu và không gian nông trại','Backup khi ZooDoo đông/hết vé','Hợp bé thích động vật','Có thể kết hợp cafe/ảnh gia đình'],
+    cons:['Phụ thuộc thời tiết','Không nổi bật bằng ZooDoo/Puppy Farm','Cần check giờ mở cửa','Đường có thể trơn khi mưa'] },
 ];
 
 const itinerary = [
   { day:1, title:'TP.HCM → Phan Rang', slots:{ morning:'Khởi hành 5:30–6h · Cao tốc LT–DG → QL1', noon:'Nghỉ Dầu Giây / Phan Thiết (mỗi ~2h)', evening:'Ninh Chữ tắm biển nhẹ · Ăn hải sản · Nhận phòng' }},
   { day:2, title:'Khám phá Phan Rang', slots:{ morning:'P2 Đồng cừu An Hòa → P3 Vườn nho Thái An', noon:'Nghỉ khách sạn (tránh nắng 35°C)', evening:'P4 Vĩnh Hy tàu kính HOẶC B-P1 Hang Rái HOẶC P5 Tháp Po Klong Garai' }},
   { day:3, title:'Phan Rang → Đà Lạt', slots:{ morning:'9h khởi hành · QL27 đèo Ngoạn Mục (2.5–3h) · Thuốc say xe trước 30p', noon:'Nhận phòng Đà Lạt · Nghỉ trưa bé', evening:'D4 Quảng trường Lâm Viên / Hồ Xuân Hương' }},
-  { day:4, title:'Đà Lạt cho bé', slots:{ morning:'D1 ZooDoo → D3 Vườn dâu tây', noon:'Nghỉ khách sạn (block nghỉ bắt buộc)', evening:"B-D1 C'KidZone nếu mưa · D4 nếu trời đẹp" }},
+  { day:4, title:'Đà Lạt cho bé', slots:{ morning:'D1 ZooDoo hoặc D2 Puppy Farm/Chika → D3 Vườn dâu tây', noon:'Nghỉ khách sạn (block nghỉ bắt buộc)', evening:"B-D4 Dalat Wonderland nếu mưa lớn · B-D1 C'KidZone nếu cần trong nhà" }},
   { day:5, title:'Đà Lạt → TP.HCM', slots:{ morning:'Sáng sớm QL20 · Đèo Bảo Lộc (không đi tối)', noon:'Ăn trưa Bảo Lộc / Madagui', evening:'Về TP.HCM chiều/tối' }},
 ];
 
@@ -577,27 +605,30 @@ const risks = [
   { risk:'Sương mù / mưa đèo', level:'high', detail:'Tầm nhìn <50m chiều', mitigation:'KHÔNG đi sau 16h; bật đèn; gạt mưa tốt' },
   { risk:'Xe tải / xe khách đèo', level:'high', detail:'Đèo hẹp, xe lớn chiếm làn', mitigation:'Nhường đường; không vượt khi cua' },
   { risk:'Bé ói trên đèo', level:'high', detail:'Say xe + quấy khóc', mitigation:'Túi nilon; khăn ướt; nghỉ 15p giữa đèo' },
+  { risk:'Cây đổ / tạm ngưng lưu thông', level:'high', detail:'Mưa lớn từng làm cây đổ chắn QL27', mitigation:'Check thời tiết và tin giao thông trước khi lên đèo' },
   { risk:'Lạnh đột ngột cho bé', level:'medium', detail:'36°C → 18°C trong 1h', mitigation:'Áo khoác mỏng trong xe cho bé' },
-  { risk:'Sạt lở mùa mưa', level:'medium', detail:'Đá lăn, nước tràn', mitigation:'Check thời tiết; chậm ở biển báo sạt lở' },
+  { risk:'Đá dăm / sạt lở mùa mưa', level:'medium', detail:'Đá lăn, nước tràn, cua trơn', mitigation:'Đi chậm; không ôm cua sát mép đường' },
 
   { route:'Chặng 3: Đà Lạt → TP.HCM (~300 km, QL20, đèo Bảo Lộc)', header:true },
-  { risk:'Đèo Bảo Lộc – cua gấp, dốc', level:'very-high', detail:'40 km đèo, 40–60 km/h', mitigation:'Xuất phát sáng sớm; KHÔNG đi tối' },
+  { risk:'Đèo Bảo Lộc – cua gấp, dốc', level:'very-high', detail:'~10 km đèo, nhiều cua gắt, 40–60 km/h', mitigation:'Xuất phát sáng; KHÔNG đi tối' },
   { risk:'Sương mù buổi sáng', level:'high', detail:'5–8h sương dày', mitigation:'Chờ 8–9h nếu sương dày; đèn sương mù' },
   { risk:'Mưa + đường trơn', level:'high', detail:'Mùa mưa T7', mitigation:'Lốp còn hạn; 40 km/h trên đèo mưa' },
-  { risk:'Camera phạt nguội', level:'high', detail:'~43 camera toàn tuyến', mitigation:'App cảnh báo; tuân tốc độ' },
+  { risk:'Camera phạt nguội / an toàn', level:'high', detail:'Nhiều camera toàn tuyến và tại khúc cua', mitigation:'App cảnh báo; tuân tốc độ, không lấn làn' },
   { risk:'Xe tải xuống dốc', level:'high', detail:'Mất phanh, chạy chậm', mitigation:'Không đi sát đuôi xe tải' },
+  { risk:'Rà phanh liên tục', level:'high', detail:'Đèo dốc dễ nóng/cháy phanh', mitigation:'Dùng số thấp (L/2/3) để hãm bằng động cơ' },
 
   { route:'Rủi ro chung cả chuyến', header:true },
   { risk:'Thiếu ghế car seat', level:'very-high', detail:'Bắt buộc bé 4 tuổi', mitigation:'Lắp car seat trước chuyến; kiểm tra dây an toàn' },
   { risk:'Sốc nhiệt bé ở Phan Rang', level:'high', detail:'35°C+ nắng gắt', mitigation:'SPF50+; nón; nước mỗi 30 phút' },
   { risk:'Lạnh bé ở Đà Lạt', level:'medium', detail:'15°C ban đêm', mitigation:'Áo khoác + tất dài' },
   { risk:'Điểm đóng cửa / thay đổi', level:'medium', detail:'Một số điểm ĐL có thông báo', mitigation:'Check TikTok/review trước ngày đi' },
+  { risk:'Nhiễu thông tin social', level:'medium', detail:'Một số kết quả X off-topic do từ khóa trùng', mitigation:'Ưu tiên tín hiệu TikTok/YouTube/web on-topic' },
 ];
 
 const checklist = {
   'Xe': ['Kiểm tra lốp, phanh, dầu, nước làm mát','Ghế car seat cho bé 4 tuổi','Bơm lốp đủ áp suất','Bộ sửa lốp / cái kích','ePass / tiền BOT ~200K'],
   'Bé': ['Thuốc say xe, hạ sốt (liều bác sĩ)','Túi ói, khăn ướt','Đồ chơi, tablet + tai nghe','Snack, nước, sữa','Kem chống nắng SPF50+, nón','Áo mưa + áo khoác Đà Lạt'],
-  'Đặt trước': ['KS Phan Rang 1 đêm – gần Ninh Chữ','KS Đà Lạt 2 đêm – có sân chơi','Tour Vĩnh Hy (nếu đi)','Check mở cửa ZooDoo, Wonderland'],
+  'Đặt trước': ['KS Phan Rang 1 đêm – gần Ninh Chữ','KS Đà Lạt 2 đêm – có sân chơi','Tour Vĩnh Hy (nếu đi)','Check mở cửa ZooDoo, Wonderland','Đặt slot ZooDoo 09:00–10:00','Check thời tiết QL27/đèo Ngoạn Mục trong 24h trước khi đi'],
 };
 
 // Render places
