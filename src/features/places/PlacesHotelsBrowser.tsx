@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   googleMapsUrl,
   googleReviewUrl,
@@ -31,9 +31,39 @@ function matchesFilter(
   return item.region === filter;
 }
 
+function tabFromHash(hash: string): Tab | null {
+  if (hash.startsWith("#hotel-")) return "hotels";
+  if (hash.startsWith("#place-")) return "places";
+  return null;
+}
+
 export function PlacesHotelsBrowser() {
   const [tab, setTab] = useState<Tab>("places");
   const [filter, setFilter] = useState<Filter>("all");
+
+  useEffect(() => {
+    function syncFromHash() {
+      const nextTab = tabFromHash(window.location.hash);
+      if (!nextTab) return;
+      setTab(nextTab);
+      setFilter("all");
+      const targetId = window.location.hash.slice(1);
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    }
+
+    const run = () => {
+      queueMicrotask(syncFromHash);
+    };
+
+    run();
+    window.addEventListener("hashchange", run);
+    return () => window.removeEventListener("hashchange", run);
+  }, []);
 
   const filteredPlaces = useMemo(
     () => places.filter((place) => matchesFilter(place, filter)),

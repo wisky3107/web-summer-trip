@@ -1,4 +1,5 @@
 import { TripChecklist } from "@/features/checklist/TripChecklist";
+import { LinkedItineraryText } from "@/features/itinerary/LinkedItineraryText";
 import { TripMap } from "@/features/map/TripMap";
 import { PlacesHotelsBrowser } from "@/features/places/PlacesHotelsBrowser";
 import {
@@ -125,7 +126,9 @@ function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid gap-1 sm:grid-cols-[5rem_1fr]">
       <dt className="font-black text-slate-950">{label}</dt>
-      <dd>{value}</dd>
+      <dd>
+        <LinkedItineraryText text={value} />
+      </dd>
     </div>
   );
 }

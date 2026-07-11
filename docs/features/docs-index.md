@@ -10,3 +10,5 @@ Discovery map for agent scope. Read this first, then the linked feature doc.
 | [03-place-image.md](./03-place-image.md) | Google Places photo proxy | `/api/place-image` | `src/app/api/place-image/route.ts`, `PlaceMedia.tsx` |
 | [04-trip-map.md](./04-trip-map.md) | Day-colored Leaflet map | `/` map section | `src/features/map/TripMap.tsx`, `src/shared/route-data.ts` |
 | [05-checklist.md](./05-checklist.md) | Prep checklist + localStorage | `/#checklist` | `TripChecklist.tsx`, `checklist-data.ts` |
+| [06-itinerary-links.md](./06-itinerary-links.md) | Itinerary ID → card anchors | `/` lịch trình | `linkify.ts`, `LinkedItineraryText.tsx` |
+| [07-testing.md](./07-testing.md) | Vitest + Playwright smoke | — | `vitest.config.ts`, `e2e/home.spec.ts` |

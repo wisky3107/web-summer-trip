@@ -25,8 +25,10 @@ shared       → (nothing)
 | placeImage | services | Google Places photo proxy (API key server-only) | `GET /api/place-image` | — |
 | TripMap | features | Leaflet day map + point toggles (CDN) | `TripMap` | shared |
 | TripChecklist | features | Prep checklist with localStorage | `TripChecklist` | shared |
+| LinkedItineraryText | features | Render Place/Hotel ID links in Day text | `LinkedItineraryText` | shared |
 | routeData | shared | Day routes, waypoints, point lookup | `dayRoutes`, `getRoutePoint` | catalog, placeCoords |
 | checklistData | shared | Checklist groups + storage key helper | `checklistGroups` | — |
+| linkify | shared | Split itinerary text into linked parts | `linkifyItineraryText` | catalog |
 
 ## Cross-module communication
 

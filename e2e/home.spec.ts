@@ -1,0 +1,19 @@
+import { expect, test } from "@playwright/test";
+
+test("home page shows core trip sections", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.getByRole("heading", { name: "Phan Rang + Đà Lạt" })).toBeVisible();
+  await expect(page.getByText("Bản đồ lịch trình")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "5 ngày 4 đêm, ít chạy điểm" })).toBeVisible();
+  await expect(page.getByText("Địa điểm & khách sạn")).toBeVisible();
+  await expect(page.getByText("Checklist trước khi đi")).toBeVisible();
+});
+
+test("itinerary place id jumps to place card", async ({ page }) => {
+  await page.goto("/");
+
+  await page.getByRole("link", { name: "P2", exact: true }).first().click();
+  await expect(page.locator("#place-P2")).toBeVisible();
+  await expect(page.locator("#place-P2")).toContainText("Đồng cừu An Hòa");
+});

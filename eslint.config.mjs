@@ -9,6 +9,8 @@ export default defineConfig([
     "node_modules/**",
     ".cursor/**",
     ".vercel/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 

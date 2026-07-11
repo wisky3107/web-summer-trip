@@ -4,8 +4,8 @@
 
 ## Current session/task
 
-- **Goal (one line):** Slice 3 done — `/api/place-image` + card media with embed fallback.
-- **Success criterion (verifiable):** API returns 404 without key; cards show media; `pnpm build` passes.
+- **Goal (one line):** TASKS queue cleared — home feature set + smoke tests in place.
+- **Success criterion (verifiable):** `pnpm build`, `pnpm test`, `pnpm test:e2e` pass.
 
 ## IN-SCOPE — only these files/areas may be edited
 

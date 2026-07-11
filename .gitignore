@@ -6,6 +6,10 @@ node_modules/
 out/
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
 
 # Env
 .env

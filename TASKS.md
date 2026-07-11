@@ -12,8 +12,7 @@
 
 | Priority | Task | Why next? | Depends on |
 |----------|------|-----------|------------|
-| 1 | Link itinerary IDs → place/hotel anchors | Cross-nav like legacy HTML | Places browser |
-| 2 | Add Vitest + Playwright smoke test for `/` | Locked testing stack | Core page stable |
+| — | _(queue empty)_ | — | — |
 
 ## Done
 
@@ -23,4 +22,6 @@
 | 2 | 2026-07-11 | Slice 2: places/hotels tabs + filters | `0534a3d` |
 | 3 | 2026-07-11 | Slice 3: place-image API + card media | `2dade63` |
 | 4 | 2026-07-11 | Slice 4: Leaflet day map + toggles | `cdbfd40` |
-| 5 | 2026-07-12 | Slice 5: checklist + localStorage | _(uncommitted)_ |
+| 5 | 2026-07-12 | Slice 5: checklist + localStorage | `37977d3` |
+| 6 | 2026-07-12 | Slice 6: itinerary ID links | _(this commit)_ |
+| 7 | 2026-07-12 | Slice 7: Vitest + Playwright smoke | _(this commit)_ |
