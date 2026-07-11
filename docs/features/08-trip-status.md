@@ -1,0 +1,43 @@
+# 08 — Trip status (live)
+
+## Purpose
+
+Show where the family is in the 5N4Đ schedule based on the device clock, with countdown to the next stop, backup places, and notes.
+
+## User-facing behavior
+
+1. Open `/` — panel appears below the hero.
+2. See current block (drive / place / rest), or “Sắp khởi hành” before 20/07/2026 05:30.
+3. See **Địa điểm tiếp theo** and time remaining (updates every minute).
+4. Tap backup place IDs to jump to place cards.
+5. Read **Cần lưu ý** bullets for the upcoming stop.
+6. Expand **Chỉnh giờ thực tế** to shift the whole schedule (localStorage): actual day-1 departure, ±15/30/60 quick buttons, or “Bắt đầu … ngay bây giờ”.
+
+## Entry points
+
+- URL: `/` (top of page)
+- Trip start: **20/07/2026** local time
+
+## Owning files
+
+| File | Role |
+|------|------|
+| `src/features/status/TripStatusPanel.tsx` | Client UI |
+| `src/shared/trip-schedule.ts` | Day/time blocks + backup IDs |
+| `src/shared/trip-status.ts` | Pure status logic |
+| `src/shared/trip-schedule-offset.ts` | localStorage offset + helpers |
+| `src/shared/trip-status.test.ts` | Vitest |
+
+## Data ownership
+
+Schedule blocks derived from `phan-rang-da-lat-trip-plan.md` §6. Place names from `catalog.ts`. No server fetch; uses `Date` in the browser.
+
+## Invariants
+
+- Trip start date 20/07/2026 unless explicitly changed in `trip-schedule.ts`
+- Backup IDs must exist in `catalog.ts`
+
+## Dependencies
+
+- `LinkedItineraryText` for note links
+- `catalog.places` for backup names

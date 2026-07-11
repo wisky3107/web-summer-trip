@@ -2,6 +2,7 @@ import { TripChecklist } from "@/features/checklist/TripChecklist";
 import { LinkedItineraryText } from "@/features/itinerary/LinkedItineraryText";
 import { TripMap } from "@/features/map/TripMap";
 import { PlacesHotelsBrowser } from "@/features/places/PlacesHotelsBrowser";
+import { TripStatusPanel } from "@/features/status/TripStatusPanel";
 import {
   itinerary,
   roadRisks,
@@ -31,6 +32,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <TripStatusPanel />
 
       <section className={sectionStyle}>
         <SectionHeading kicker="Cung đường" title="Tam giác TP.HCM → Phan Rang → Đà Lạt → TP.HCM" />

@@ -12,3 +12,4 @@ Discovery map for agent scope. Read this first, then the linked feature doc.
 | [05-checklist.md](./05-checklist.md) | Prep checklist + localStorage | `/#checklist` | `TripChecklist.tsx`, `checklist-data.ts` |
 | [06-itinerary-links.md](./06-itinerary-links.md) | Itinerary ID → card anchors | `/` lịch trình | `linkify.ts`, `LinkedItineraryText.tsx` |
 | [07-testing.md](./07-testing.md) | Vitest + Playwright smoke | — | `vitest.config.ts`, `e2e/home.spec.ts` |
+| [08-trip-status.md](./08-trip-status.md) | Live trip status + countdown | `/` status panel | `TripStatusPanel.tsx`, `trip-schedule.ts`, `trip-status.ts` |
