@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phan Rang + Đà Lạt | Kế hoạch gia đình 2026</title>
+  <style>
+    :root {
+      --ocean: #0ea5e9;
+      --ocean-dark: #0284c7;
+      --forest: #059669;
+      --forest-dark: #047857;
+      --sun: #f59e0b;
+      --sun-dark: #d97706;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --warn: #f97316;
+      --warn-bg: #fff7ed;
+      --ok: #22c55e;
+      --ok-bg: #f0fdf4;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --priority: #3b82f6;
+      --backup: #8b5cf6;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+      --shadow-lg: 0 10px 25px -5px rgb(0 0 0 / 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0ea5e9 0%, #059669 50%, #6366f1 100%);
+      color: white;
+      padding: 2.5rem 1.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+    .hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .hero .subtitle { opacity: 0.92; font-size: 1.05rem; max-width: 700px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .hero-tag {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* Layout */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    .section { margin-top: 2rem; }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title .icon { font-size: 1.5rem; }
+
+    /* Stats row */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: -2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .stat-value { font-size: 1.75rem; font-weight: 800; color: var(--ocean-dark); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* Route diagram */
+    .route-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1.5rem;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .route-node {
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      min-width: 110px;
+    }
+    .route-node.hcm { background: #dbeafe; color: #1d4ed8; }
+    .route-node.phanrang { background: #fef3c7; color: #b45309; }
+    .route-node.dalat { background: #d1fae5; color: #047857; }
+    .route-arrow {
+      color: var(--muted);
+      font-size: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.7rem;
+      gap: 0.15rem;
+    }
+    .route-arrow span { font-size: 0.65rem; color: var(--muted); max-width: 90px; text-align: center; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .tab-btn {
+      padding: 0.6rem 1.1rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #f1f5f9; color: var(--text); }
+    .tab-btn.active {
+      background: var(--priority);
+      color: white;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* Filter chips */
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-chip {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: white;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-chip:hover { border-color: var(--priority); }
+    .filter-chip.active { background: var(--priority); color: white; border-color: var(--priority); }
+    .filter-chip.backup.active { background: var(--backup); border-color: var(--backup); }
+
+    /* Place cards grid */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .place-card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .place-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .place-card.hidden { display: none; }
+    .place-header {
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .place-header.phanrang { border-top: 4px solid var(--sun); }
+    .place-header.dalat { border-top: 4px solid var(--forest); }
+    .place-name { font-weight: 700; font-size: 1.05rem; }
+    .place-meta { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .badge {
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge.priority { background: #dbeafe; color: #1d4ed8; }
+    .badge.backup { background: #ede9fe; color: #6d28d9; }
+    .badge.time { background: #f1f5f9; color: var(--muted); font-weight: 500; }
+
+    .pros-cons {
+      padding: 0 1.25rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 480px) { .pros-cons { grid-template-columns: 1fr; } }
+    .pros, .cons {
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .pros { background: var(--ok-bg); }
+    .cons { background: var(--danger-bg); }
+    .pros h4, .cons h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+    .pros h4 { color: var(--forest-dark); }
+    .cons h4 { color: var(--danger); }
+    .pros ul, .cons ul { padding-left: 1.1rem; }
+    .pros li, .cons li { margin-bottom: 0.25rem; }
+
+    /* Risk table */
+    .risk-table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+    table.risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: white;
+    }
+    .risk-table th {
+      background: #1e293b;
+      color: white;
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .risk-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .risk-table tr:hover td { background: #f8fafc; }
+    .risk-table .route-header td {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .level {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .level.high { background: #fecaca; color: #991b1b; }
+    .level.medium { background: #fed7aa; color: #9a3412; }
+    .level.low { background: #bbf7d0; color: #166534; }
+    .level.very-high { background: #991b1b; color: white; }
+
+    /* Itinerary timeline */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.6rem;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--ocean), var(--forest));
+      border-radius: 2px;
+    }
+    .timeline-day {
+      position: relative;
+      margin-bottom: 1.5rem;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .timeline-day::before {
+      content: '';
+      position: absolute;
+      left: -1.65rem;
+      top: 1.25rem;
+      width: 14px;
+      height: 14px;
+      background: var(--priority);
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--priority);
+    }
+    .day-label {
+      font-weight: 800;
+      color: var(--priority);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .day-title { font-weight: 700; font-size: 1.1rem; margin: 0.25rem 0 0.75rem; }
+    .day-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    .day-slot {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .day-slot.morning { background: #fef3c7; }
+    .day-slot.noon { background: #f1f5f9; }
+    .day-slot.evening { background: #dbeafe; }
+    .day-slot strong { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+
+    /* Weather cards */
+    .weather-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .weather-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .weather-card.phanrang { border-left: 4px solid var(--sun); }
+    .weather-card.dalat { border-left: 4px solid var(--forest); }
+    .weather-temp { font-size: 2rem; font-weight: 800; }
+    .weather-card.phanrang .weather-temp { color: var(--sun-dark); }
+    .weather-card.dalat .weather-temp { color: var(--forest-dark); }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .checklist-group {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .checklist-group h3 { font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--priority); }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.4rem 0;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 0.2rem; accent-color: var(--forest); }
+    .check-item.checked span { text-decoration: line-through; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    @media print {
+      .tabs, .filters, .tab-btn { display: none !important; }
+      .tab-panel { display: block !important; }
+      .place-card.hidden { display: block !important; }
+      .hero { background: #1e293b !important; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Phan Rang + Đà Lạt</h1>
+    <p class="subtitle">Kế hoạch du lịch xe hơi cho gia đình 2 vợ chồng + bé 4 tuổi · Mùa hè 2026</p>
+    <div class="hero-tags">
+      <span class="hero-tag">5N4Đ</span>
+      <span class="hero-tag">~730 km</span>
+      <span class="hero-tag">Xe hơi riêng</span>
+      <span class="hero-tag">Cập nhật 11/07/2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat-card"><div class="stat-value">730</div><div class="stat-label">km tổng cung</div></div>
+    <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">ngày gợi ý</div></div>
+    <div class="stat-card"><div class="stat-value">10</div><div class="stat-label">điểm ưu tiên</div></div>
+    <div class="stat-card"><div class="stat-value">12</div><div class="stat-label">điểm backup</div></div>
+    <div class="stat-card"><div class="stat-value">18</div><div class="stat-label">rủi ro đường</div></div>
+  </div>
+
+  <!-- Route -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">🗺️</span> Cung đường tam giác</h2>
+    <div class="route-flow">
+      <div class="route-node hcm">TP.HCM</div>
+      <div class="route-arrow">→<span>320 km · 5.5–7h<br>Cao tốc + QL1</span></div>
+      <div class="route-node phanrang">Phan Rang<br><small>Biển · Nắng 31–36°C</small></div>
+      <div class="route-arrow">→<span>110–136 km · 2.5–3h<br>QL27 · Đèo Ngoạn Mục</span></div>
+      <div class="route-node dalat">Đà Lạt<br><small>Mát · Mưa chiều 15–24°C</small></div>
+      <div class="route-arrow">→<span>300 km · 6–7h<br>QL20 · Đèo Bảo Lộc</span></div>
+      <div class="route-node hcm">TP.HCM</div>
+    </div>
+  </section>
+
+  <!-- Weather -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">🌤️</span> Thời tiết tháng 7</h2>
+    <div class="weather-row">
+      <div class="weather-card phanrang">
+        <h3>Phan Rang · Mùa khô</h3>
+        <div class="weather-temp">31–36°C</div>
+        <p>Biển êm, nắng đẹp. Tắm biển sáng/sáng muộn. Trưa nghỉ trong nhà.</p>
+      </div>
+      <div class="weather-card dalat">
+        <h3>Đà Lạt · Mùa mưa</h3>
+        <div class="weather-temp">15–24°C</div>
+        <p>Sáng khô/sương mù. Chiều mưa rào ngắn. Mang áo khoác + ô cho bé.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Places -->
+  <section class="section">
+    <h2 class="section-title"><span class="icon">📍</span> Địa điểm tham quan</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="places">Tất cả địa điểm</button>
+      <button class="tab-btn" data-tab="itinerary">Lịch trình 5N4Đ</button>
+      <button class="tab-btn" data-tab="risks">Rủi ro đường</button>
+      <button class="tab-btn" data-tab="checklist">Checklist</button>
+    </div>
+
+    <!-- Tab: Places -->
+    <div class="tab-panel active" id="tab-places">
+      <div class="filters">
+        <button class="filter-chip active" data-filter="all">Tất cả</button>
+        <button class="filter-chip" data-filter="priority">⭐ Ưu tiên cao</button>
+        <button class="filter-chip backup" data-filter="backup">🔄 Backup</button>
+        <button class="filter-chip" data-filter="phanrang">Phan Rang</button>
+        <button class="filter-chip" data-filter="dalat">Đà Lạt</button>
+      </div>
+      <div class="places-grid" id="places-grid"></div>
+    </div>
+
+    <!-- Tab: Itinerary -->
+    <div class="tab-panel" id="tab-itinerary">
+      <div class="timeline" id="timeline"></div>
+    </div>
+
+    <!-- Tab: Risks -->
+    <div class="tab-panel" id="tab-risks">
+      <div class="risk-table-wrap">
+        <table class="risk-table" id="risk-table"></table>
+      </div>
+    </div>
+
+    <!-- Tab: Checklist -->
+    <div class="tab-panel" id="tab-checklist">
+      <div class="checklist-grid" id="checklist"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Nguồn: last30days v3.11.1 (11/06–11/07/2026) · TikTok, YouTube, Instagram, Reddit · Kèm <code>phan-rang-da-lat-trip-plan.md</code>
+</footer>
+
+<script>
+const places = [
+  { id:'P1', name:'Biển Ninh Chữ', region:'phanrang', type:'priority', time:'Sáng + chiều mát', category:'Biển',
+    pros:['Sóng êm, cát trắng mịn, an toàn bé tắm','Gần trung tâm ~5 km','Miễn phí tắm biển','Nhiều resort ven biển'],
+    cons:['Trưa nắng gắt 35°C+','Mùa cao điểm T6–8 đông','Hải sản giá cao nếu không hỏi trước','Không có khu vui chơi trẻ em trên bãi'] },
+  { id:'P2', name:'Đồng cừu An Hòa', region:'phanrang', type:'priority', time:'Sáng', category:'Trải nghiệm',
+    pros:['Bé vuốt ve, chụp ảnh cừu','Trải nghiệm độc đáo','Thời gian ngắn ~1h','Hot trên TikTok gia đình'],
+    cons:['Nắng trực tiếp, ít bóng','Đường đất, cần giày kín','Phụ thuộc lịch chăn thả','Đông cuối tuần'] },
+  { id:'P3', name:'Vườn nho Thái An', region:'phanrang', type:'priority', time:'Sáng', category:'Trải nghiệm',
+    pros:['Bé học cách nho mọc, nếm trái','Cảnh đẹp chụp ảnh','Gần cụm Phan Rang','Kết hợp tốt với đồng cừu'],
+    cons:['Không phải mùa peak nho','Nắng, cần mũ/nước','Một số khu thu phí cao','Thời gian ngắn'] },
+  { id:'P4', name:'Vịnh Vĩnh Hy (tàu đáy kính)', region:'phanrang', type:'priority', time:'Sáng–trưa', category:'Biển',
+    pros:['Nước xanh ngọc, san hô đẹp','Tàu kính an toàn hơn lặn cho bé','Tour trọn gói tiện','Di tích danh lam UNESCO'],
+    cons:['Xa ~40 km, đèo cong','Bé dễ say sóng/tàu','Giá tour 300–800K/người','Hủy tour khi gió mạnh'] },
+  { id:'P5', name:'Tháp Po Klong Garai', region:'phanrang', type:'priority', time:'Chiều mát', category:'Văn hóa',
+    pros:['Kiến trúc Chăm độc đáo','Hoàng hôn đẹp','Thời gian ngắn','Gần trung tâm'],
+    cons:['Ít tương tác cho bé','Leo bậc thang, cần dắt tay','Nắng chiều vẫn nóng','Chỉ xem, không chơi'] },
+  { id:'B-P1', name:'Hang Rái', region:'phanrang', type:'backup', time:'Sáng–chiều', category:'Biển/Cảnh',
+    pros:['Cảnh đá + san hô độc đáo','Vé rẻ ~20K','Gần Vĩnh Hy','Thay thế khi không đi tàu'],
+    cons:['⚠️ Đá trơn, nguy hiểm cho bé','Không tắm biển','Phải giữ bé sát','Đông người săn ảnh'] },
+  { id:'B-P2', name:'Tắm biển Ninh Chữ (lặp)', region:'phanrang', type:'backup', time:'Cả ngày', category:'Biển',
+    pros:['Nhẹ nhàng, không đi xa','An toàn cho bé','Miễn phí','Gần khách sạn'],
+    cons:['Ít trải nghiệm mới','Nắng gắt trưa','Không có hoạt động đặc biệt','Có thể nhàm chán ngày 2'] },
+  { id:'B-P3', name:'Đồi cát Nam Cương', region:'phanrang', type:'backup', time:'Sáng sớm', category:'Cảnh',
+    pros:['Bé thích cát/trượt','Cảnh sa mạc độc đáo','Chụp ảnh đẹp','Trải nghiệm khác biệt'],
+    cons:['Nắng cực gắt 10–11h','Cát nóng chân bé','Xa trung tâm','Không có bóng mát nhiều'] },
+  { id:'D1', name:'ZooDoo', region:'dalat', type:'priority', time:'Sáng', category:'Nông trại thú',
+    pros:['Bé cho cừu/hươu/lạc đà ăn','Không gian rộng, cỏ xanh','Top lựa chọn bé 4 tuổi','Phong cách Úc sạch sẽ'],
+    cons:['Xa trung tâm ~20 km','Mưa → bùn, thú ít ra','Vé + thức ăn thú riêng','Cuối tuần đông'] },
+  { id:'D2', name:'Puppy Farm / Mongo Land', region:'dalat', type:'priority', time:'Sáng', category:'Nông trại thú',
+    pros:['Alpaca, cừu, chó – bé thích','Nhiều lựa chọn thay ZooDoo','Không gian rộng','Content đẹp'],
+    cons:['Chất lượng khác nhau','Một số farm xa, đèo','Giá vé + combo thú','Cần xe riêng'] },
+  { id:'D3', name:'Vườn dâu tây', region:'dalat', type:'priority', time:'Sáng', category:'Trải nghiệm',
+    pros:['Bé tự tay hái, ăn tại vườn','Giá ~100–150K/kg','Kết hợp farm buổi sáng','Trải nghiệm "làm nông"'],
+    cons:['Mưa → đường đất trơn','Nhiều vườn "ảo"','Cần áo mưa','Hết dâu tùy mùa'] },
+  { id:'D4', name:'Quảng trường Lâm Viên / Hồ Xuân Hương', region:'dalat', type:'priority', time:'Chiều tối', category:'Thư giãn',
+    pros:['Miễn phí, bé chạy thoải mái','Gần khách sạn trung tâm','Thả diều, xe đạp','Không tốn sức'],
+    cons:['Tối CN đông, dễ lạc trẻ','Mưa chiều phải dời','Không có toilet sạch gần','Ồn cuối tuần'] },
+  { id:'D5', name:'Khách sạn sân rộng (Saphir Dalat...)', region:'dalat', type:'priority', time:'Cả ngày', category:'Lưu trú',
+    pros:['Bé chơi tại chỗ ở','Block nghỉ trưa tiện','208K views TikTok gia đình','Không gian độc đáo'],
+    cons:['Giá cao hơn homestay 30–50%','Xa TT nếu resort ngoại ô','Đặt trước mùa cao điểm','Hết phòng T6–8'] },
+  { id:'B-D1', name:"C'KidZone", region:'dalat', type:'backup', time:'Mưa / chiều', category:'Vui chơi trong nhà',
+    pros:['Trong nhà, an toàn mưa','Ngay trung tâm','Vé 50–70K','Nhiều trò mới'],
+    cons:['Không gian kín, ồn','Bé chơi lâu → bố mẹ mệt','Không phải thiên nhiên','Giới hạn giờ'] },
+  { id:'B-D2', name:'Delight Park', region:'dalat', type:'backup', time:'Mưa', category:'Vui chơi',
+    pros:['Cả trong nhà + ngoài trời','Thiết kế cho trẻ 3+','Thay thế farm mưa','An toàn'],
+    cons:['Vé combo đắt','Xa trung tâm','Ít nổi tiếng hơn ZooDoo','Cần xe'] },
+  { id:'B-D3', name:'Dang Dan Cafe & Kids House', region:'dalat', type:'backup', time:'Mưa nhẹ', category:'Cafe + chơi',
+    pros:['Bé chơi, bố mẹ uống cà phê','Không gian yên tĩnh','Phù hợp mưa nhẹ','Menu phong phú'],
+    cons:['Không gian nhỏ hơn KidZone','Giới hạn tuổi trò chơi','Đông cuối tuần','Không phải điểm tham quan chính'] },
+  { id:'B-D4', name:'Dalat Wonderland', region:'dalat', type:'backup', time:'Cả ngày', category:'Khu vui chơi',
+    pros:['Một nơi – nhiều trò (53K views TT)','Gom điểm khi bé mệt','Có trong nhà + ngoài trời','Tiện gia đình'],
+    cons:['Vé combo đắt','Xa trung tâm','Xếp hàng cuối tuần','Mưa → một số trò đóng'] },
+  { id:'B-D5', name:'GO! Đà Lạt / BigFun', region:'dalat', type:'backup', time:'Mưa chiều', category:'Vui chơi trong nhà',
+    pros:['Ngay trung tâm','Mua sắm + chơi','Điều hòa, mát','Không cần xe xa'],
+    cons:['Ồn, đông','Vé tính theo trò','Không phải trải nghiệm thiên nhiên','Bé dễ quá phấn khích'] },
+  { id:'B-D6', name:'Fresh Garden / Làng Cổ Tích', region:'dalat', type:'backup', time:'Mưa sáng', category:'Cảnh',
+    pros:['Cảnh đẹp, ít vận động mạnh','Phù hợp mưa sáng','Chụp ảnh gia đình','Thay vườn dâu'],
+    cons:['Bé dễ chán nếu không thích chụp ảnh','Vé vào cửa','Một số khu đông','Không tương tác thú'] },
+];
+
+const itinerary = [
+  { day:1, title:'TP.HCM → Phan Rang', slots:{ morning:'Khởi hành 5:30–6h · Cao tốc LT–DG → QL1', noon:'Nghỉ Dầu Giây / Phan Thiết (mỗi ~2h)', evening:'Ninh Chữ tắm biển nhẹ · Ăn hải sản · Nhận phòng' }},
+  { day:2, title:'Khám phá Phan Rang', slots:{ morning:'P2 Đồng cừu An Hòa → P3 Vườn nho Thái An', noon:'Nghỉ khách sạn (tránh nắng 35°C)', evening:'P4 Vĩnh Hy tàu kính HOẶC B-P1 Hang Rái HOẶC P5 Tháp Po Klong Garai' }},
+  { day:3, title:'Phan Rang → Đà Lạt', slots:{ morning:'9h khởi hành · QL27 đèo Ngoạn Mục (2.5–3h) · Thuốc say xe trước 30p', noon:'Nhận phòng Đà Lạt · Nghỉ trưa bé', evening:'D4 Quảng trường Lâm Viên / Hồ Xuân Hương' }},
+  { day:4, title:'Đà Lạt cho bé', slots:{ morning:'D1 ZooDoo → D3 Vườn dâu tây', noon:'Nghỉ khách sạn (block nghỉ bắt buộc)', evening:"B-D1 C'KidZone nếu mưa · D4 nếu trời đẹp" }},
+  { day:5, title:'Đà Lạt → TP.HCM', slots:{ morning:'Sáng sớm QL20 · Đèo Bảo Lộc (không đi tối)', noon:'Ăn trưa Bảo Lộc / Madagui', evening:'Về TP.HCM chiều/tối' }},
+];
+
+const risks = [
+  { route:'Chặng 1: TP.HCM → Phan Rang (~320 km)', header:true },
+  { risk:'Mệt lái xe dài', level:'high', detail:'5.5–7h với bé trên xe', mitigation:'Xuất phát 5:30–6h; nghỉ mỗi 2h (Dầu Giây, Phan Thiết)' },
+  { risk:'Bé say xe / quấy khóc', level:'high', detail:'Đường thẳng dài gây buồn nôn', mitigation:'Ghế car seat; snack; thuốc say xe (hỏi bác sĩ)' },
+  { risk:'Camera phạt nguội', level:'medium', detail:'15+ camera cao tốc LT–DG', mitigation:'App Vietmap cảnh báo; không vượt 120 km/h' },
+  { risk:'Kẹt xe cuối tuần', level:'medium', detail:'Cao tốc LT–DG, QL1 Phan Thiết', mitigation:'Tránh xuất phát 8–10h T7/CN' },
+  { risk:'Xe tải QL1', level:'medium', detail:'Bình Thuận–Ninh Thuận', mitigation:'Không vượt ẩu; giữ khoảng cách' },
+
+  { route:'Chặng 2: Phan Rang → Đà Lạt (~110–136 km, QL27, đèo Ngoạn Mục)', header:true },
+  { risk:'Say xe trên đèo', level:'very-high', detail:'Cua liên tục, thay đổi áp suất', mitigation:'Đi ban ngày; thuốc say xe 30p trước; dừng đỉnh đèo' },
+  { risk:'Sương mù / mưa đèo', level:'high', detail:'Tầm nhìn <50m chiều', mitigation:'KHÔNG đi sau 16h; bật đèn; gạt mưa tốt' },
+  { risk:'Xe tải / xe khách đèo', level:'high', detail:'Đèo hẹp, xe lớn chiếm làn', mitigation:'Nhường đường; không vượt khi cua' },
+  { risk:'Bé ói trên đèo', level:'high', detail:'Say xe + quấy khóc', mitigation:'Túi nilon; khăn ướt; nghỉ 15p giữa đèo' },
+  { risk:'Lạnh đột ngột cho bé', level:'medium', detail:'36°C → 18°C trong 1h', mitigation:'Áo khoác mỏng trong xe cho bé' },
+  { risk:'Sạt lở mùa mưa', level:'medium', detail:'Đá lăn, nước tràn', mitigation:'Check thời tiết; chậm ở biển báo sạt lở' },
+
+  { route:'Chặng 3: Đà Lạt → TP.HCM (~300 km, QL20, đèo Bảo Lộc)', header:true },
+  { risk:'Đèo Bảo Lộc – cua gấp, dốc', level:'very-high', detail:'40 km đèo, 40–60 km/h', mitigation:'Xuất phát sáng sớm; KHÔNG đi tối' },
+  { risk:'Sương mù buổi sáng', level:'high', detail:'5–8h sương dày', mitigation:'Chờ 8–9h nếu sương dày; đèn sương mù' },
+  { risk:'Mưa + đường trơn', level:'high', detail:'Mùa mưa T7', mitigation:'Lốp còn hạn; 40 km/h trên đèo mưa' },
+  { risk:'Camera phạt nguội', level:'high', detail:'~43 camera toàn tuyến', mitigation:'App cảnh báo; tuân tốc độ' },
+  { risk:'Xe tải xuống dốc', level:'high', detail:'Mất phanh, chạy chậm', mitigation:'Không đi sát đuôi xe tải' },
+
+  { route:'Rủi ro chung cả chuyến', header:true },
+  { risk:'Thiếu ghế car seat', level:'very-high', detail:'Bắt buộc bé 4 tuổi', mitigation:'Lắp car seat trước chuyến; kiểm tra dây an toàn' },
+  { risk:'Sốc nhiệt bé ở Phan Rang', level:'high', detail:'35°C+ nắng gắt', mitigation:'SPF50+; nón; nước mỗi 30 phút' },
+  { risk:'Lạnh bé ở Đà Lạt', level:'medium', detail:'15°C ban đêm', mitigation:'Áo khoác + tất dài' },
+  { risk:'Điểm đóng cửa / thay đổi', level:'medium', detail:'Một số điểm ĐL có thông báo', mitigation:'Check TikTok/review trước ngày đi' },
+];
+
+const checklist = {
+  'Xe': ['Kiểm tra lốp, phanh, dầu, nước làm mát','Ghế car seat cho bé 4 tuổi','Bơm lốp đủ áp suất','Bộ sửa lốp / cái kích','ePass / tiền BOT ~200K'],
+  'Bé': ['Thuốc say xe, hạ sốt (liều bác sĩ)','Túi ói, khăn ướt','Đồ chơi, tablet + tai nghe','Snack, nước, sữa','Kem chống nắng SPF50+, nón','Áo mưa + áo khoác Đà Lạt'],
+  'Đặt trước': ['KS Phan Rang 1 đêm – gần Ninh Chữ','KS Đà Lạt 2 đêm – có sân chơi','Tour Vĩnh Hy (nếu đi)','Check mở cửa ZooDoo, Wonderland'],
+};
+
+// Render places
+function renderPlaces(filter = 'all') {
+  const grid = document.getElementById('places-grid');
+  grid.innerHTML = places.filter(p => {
+    if (filter === 'all') return true;
+    if (filter === 'priority') return p.type === 'priority';
+    if (filter === 'backup') return p.type === 'backup';
+    return p.region === filter;
+  }).map(p => `
+    <article class="place-card" data-type="${p.type}" data-region="${p.region}">
+      <div class="place-header ${p.region}">
+        <div>
+          <div class="place-name">${p.id} · ${p.name}</div>
+          <div class="place-meta">${p.category} · ${p.region === 'phanrang' ? 'Phan Rang' : 'Đà Lạt'}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.3rem;align-items:flex-end">
+          <span class="badge ${p.type}">${p.type === 'priority' ? '⭐ Ưu tiên' : '🔄 Backup'}</span>
+          <span class="badge time">${p.time}</span>
+        </div>
+      </div>
+      <div class="pros-cons">
+        <div class="pros"><h4>✓ Ưu điểm</h4><ul>${p.pros.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+        <div class="cons"><h4>✗ Nhược điểm</h4><ul>${p.cons.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      </div>
+    </article>
+  `).join('');
+}
+
+// Render itinerary
+function renderItinerary() {
+  document.getElementById('timeline').innerHTML = itinerary.map(d => `
+    <div class="timeline-day">
+      <div class="day-label">Ngày ${d.day}</div>
+      <div class="day-title">${d.title}</div>
+      <div class="day-slots">
+        <div class="day-slot morning"><strong>Sáng</strong>${d.slots.morning}</div>
+        <div class="day-slot noon"><strong>Trưa (nghỉ)</strong>${d.slots.noon}</div>
+        <div class="day-slot evening"><strong>Chiều / Tối</strong>${d.slots.evening}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Render risks
+function renderRisks() {
+  const levelMap = { 'very-high':'very-high', 'high':'high', 'medium':'medium', 'low':'low' };
+  const levelLabel = { 'very-high':'Rất cao', 'high':'Cao', 'medium':'TB', 'low':'Thấp' };
+  document.getElementById('risk-table').innerHTML = `
+    <thead><tr><th>Rủi ro</th><th>Mức độ</th><th>Chi tiết</th><th>Cách phòng tránh</th></tr></thead>
+    <tbody>${risks.map(r => r.header
+      ? `<tr class="route-header"><td colspan="4">${r.route}</td></tr>`
+      : `<tr>
+          <td><strong>${r.risk}</strong></td>
+          <td><span class="level ${levelMap[r.level]}">${levelLabel[r.level]}</span></td>
+          <td>${r.detail}</td>
+          <td>${r.mitigation}</td>
+        </tr>`
+    ).join('')}</tbody>`;
+}
+
+// Render checklist
+function renderChecklist() {
+  document.getElementById('checklist').innerHTML = Object.entries(checklist).map(([group, items]) => `
+    <div class="checklist-group">
+      <h3>${group}</h3>
+      ${items.map((item, i) => `
+        <label class="check-item" data-group="${group}" data-idx="${i}">
+          <input type="checkbox"><span>${item}</span>
+        </label>
+      `).join('')}
+    </div>
+  `).join('');
+
+  document.querySelectorAll('.check-item').forEach(el => {
+    el.addEventListener('change', () => {
+      el.classList.toggle('checked', el.querySelector('input').checked);
+      const key = `check_${el.dataset.group}_${el.dataset.idx}`;
+      localStorage.setItem(key, el.querySelector('input').checked);
+    });
+    const key = `check_${el.dataset.group}_${el.dataset.idx}`;
+    if (localStorage.getItem(key) === 'true') {
+      el.querySelector('input').checked = true;
+      el.classList.add('checked');
+    }
+  });
+}
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Filters
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderPlaces(chip.dataset.filter);
+  });
+});
+
+renderPlaces();
+renderItinerary();
+renderRisks();
+renderChecklist();
+</script>
+</body>
+</html>
