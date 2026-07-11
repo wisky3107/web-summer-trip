@@ -3,6 +3,12 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { googleMapsUrl } from "@/shared/catalog";
 import {
+  fetchDrivingRoute,
+  formatDistanceKm,
+  formatDuration,
+  type DrivingRouteResult,
+} from "@/shared/osrm-route";
+import {
   dayColors,
   dayRoutes,
   getRoutePoint,
@@ -13,6 +19,7 @@ type LeafletMap = {
   remove: () => void;
   fitBounds: (bounds: [number, number][], options?: object) => void;
   setView: (center: [number, number], zoom: number) => void;
+  invalidateSize: () => void;
 };
 
 type LeafletModule = {
@@ -44,11 +51,15 @@ function loadLeaflet(): Promise<LeafletModule> {
   if (window.L) return Promise.resolve(window.L);
 
   return new Promise((resolve, reject) => {
-    if (!document.querySelector(`link[href="${LEAFLET_CSS}"]`)) {
+    const existingCss = document.querySelector<HTMLLinkElement>(
+      `link[href="${LEAFLET_CSS}"]`,
+    );
+    if (existingCss) {
+      existingCss.removeAttribute("integrity");
+    } else {
       const link = document.createElement("link");
       link.rel = "stylesheet";
       link.href = LEAFLET_CSS;
-      link.integrity = "sha256-p4NxAoJBhIINfQ46jZEA6YI+ObTRR9BMY4V9epC59BQ=";
       link.crossOrigin = "";
       document.head.appendChild(link);
     }
@@ -57,16 +68,22 @@ function loadLeaflet(): Promise<LeafletModule> {
       `script[src="${LEAFLET_JS}"]`,
     );
     if (existing) {
+      if (window.L) {
+        resolve(window.L);
+        return;
+      }
       existing.addEventListener("load", () => {
         if (window.L) resolve(window.L);
         else reject(new Error("Leaflet failed to load"));
       });
+      existing.addEventListener("error", () =>
+        reject(new Error("Leaflet script error")),
+      );
       return;
     }
 
     const script = document.createElement("script");
     script.src = LEAFLET_JS;
-    script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
     script.crossOrigin = "";
     script.onload = () => {
       if (window.L) resolve(window.L);
@@ -91,6 +108,7 @@ export function TripMap() {
   const [enabledIds, setEnabledIds] = useState<string[]>([...dayRoutes[0].ids]);
   const [mapReady, setMapReady] = useState(false);
   const [mapError, setMapError] = useState(false);
+  const [routeStats, setRouteStats] = useState<DrivingRouteResult | null>(null);
 
   const route = useMemo(
     () => dayRoutes.find((item) => item.day === activeDay) ?? dayRoutes[0],
@@ -98,9 +116,28 @@ export function TripMap() {
   );
 
   const selectedPoints = useMemo(
-    () => enabledIds.map(getRoutePoint).filter((point): point is RoutePoint => point != null),
-    [enabledIds],
+    () =>
+      route.ids
+        .filter((id) => enabledIds.includes(id))
+        .map(getRoutePoint)
+        .filter((point): point is RoutePoint => point != null),
+    [enabledIds, route.ids],
   );
+
+  const legSummaries = useMemo(() => {
+    if (!routeStats || selectedPoints.length < 2) return [];
+    return routeStats.legs.map((leg, index) => {
+      const from = selectedPoints[index];
+      const to = selectedPoints[index + 1];
+      return {
+        key: `${from?.id}-${to?.id}-${index}`,
+        fromLabel: from ? `${from.id} · ${from.name}` : "?",
+        toLabel: to ? `${to.id} · ${to.name}` : "?",
+        distance: formatDistanceKm(leg.distanceMeters),
+        duration: formatDuration(leg.durationSeconds),
+      };
+    });
+  }, [routeStats, selectedPoints]);
 
   useEffect(() => {
     let cancelled = false;
@@ -109,13 +146,20 @@ export function TripMap() {
 
     async function setup() {
       try {
+        setRouteStats(null);
         const L = await loadLeaflet();
         if (cancelled) return;
 
         const el = document.getElementById(`trip-map-${mapDomId}`);
         if (!el) return;
 
-        map = L.map(el, { scrollWheelZoom: false }) as unknown as LeafletMap;
+        // React Strict Mode remounts can leave Leaflet state on the container.
+        el.replaceChildren();
+
+        map = L.map(el, {
+          scrollWheelZoom: false,
+          zoomControl: true,
+        }) as unknown as LeafletMap;
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 18,
           attribution: "&copy; OpenStreetMap contributors",
@@ -138,28 +182,35 @@ export function TripMap() {
         });
 
         if (selectedPoints.length > 1) {
-          const line = L.polyline(
+          const driving = await fetchDrivingRoute(
             selectedPoints.map((point) => point.coords),
-            {
-              color,
-              weight: 5,
-              opacity: 0.82,
-              dashArray: activeDay === 2 || activeDay === 4 ? "8 8" : undefined,
-            },
-          ).addTo(map);
-          layers.push(line as unknown as { remove: () => void });
-        }
-
-        if (selectedPoints.length > 0) {
-          map.fitBounds(
-            selectedPoints.map((point) => point.coords),
-            { padding: [28, 28], maxZoom: 12 },
           );
+          if (cancelled) return;
+
+          setRouteStats(driving);
+
+          const line = L.polyline(driving.coordinates, {
+            color,
+            weight: 5,
+            opacity: 0.88,
+          }).addTo(map);
+          layers.push(line as unknown as { remove: () => void });
+
+          map.fitBounds(driving.coordinates, { padding: [28, 28], maxZoom: 12 });
+        } else if (selectedPoints.length === 1) {
+          setRouteStats(null);
+          map.setView(selectedPoints[0].coords, 11);
         } else {
+          setRouteStats(null);
           map.setView([11.42, 108.1], 8);
         }
+
+        requestAnimationFrame(() => map?.invalidateSize());
       } catch {
-        if (!cancelled) setMapError(true);
+        if (!cancelled) {
+          setMapError(true);
+          setRouteStats(null);
+        }
       }
     }
 
@@ -194,7 +245,7 @@ export function TripMap() {
           Route theo ngày, bật/tắt từng điểm
         </h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          {route.title}
+          {route.title}. Đường theo cung xe hơi; có km và thời gian từng đoạn.
         </p>
       </div>
 
@@ -247,6 +298,35 @@ export function TripMap() {
           );
         })}
       </div>
+
+      {routeStats && selectedPoints.length > 1 ? (
+        <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50 p-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-sm font-black text-slate-950">
+              Tổng ngày này: {formatDistanceKm(routeStats.distanceMeters)} ·{" "}
+              {formatDuration(routeStats.durationSeconds)}
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+              {routeStats.source === "osrm" ? "Ước tính OSRM" : "Ước tính thẳng (fallback)"}
+            </p>
+          </div>
+          <ul className="mt-3 space-y-2">
+            {legSummaries.map((leg) => (
+              <li
+                key={leg.key}
+                className="rounded-xl bg-white px-3 py-2 text-sm leading-6 text-slate-700"
+              >
+                <span className="font-semibold text-slate-950">{leg.fromLabel}</span>
+                <span className="mx-2 text-slate-400">→</span>
+                <span className="font-semibold text-slate-950">{leg.toLabel}</span>
+                <span className="mt-1 block text-slate-600 sm:mt-0 sm:ml-2 sm:inline">
+                  {leg.distance} · {leg.duration}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <div className="relative mt-4 overflow-hidden rounded-2xl border border-slate-200">
         <div
