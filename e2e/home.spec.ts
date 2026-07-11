@@ -6,6 +6,8 @@ test("home page shows core trip sections", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Phan Rang + Đà Lạt" })).toBeVisible();
   await expect(page.getByText("Trạng thái chuyến đi · 20/07/2026")).toBeVisible();
   await expect(page.getByText("Chỉnh giờ thực tế (trễ / sớm hơn lịch)")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Kiểm tra cung đường sắp đi trên Google" })).toBeVisible();
+  await expect(page.getByText("Cổng thông tin giao thông TP.HCM")).toBeVisible();
   await expect(page.getByText("Bản đồ lịch trình")).toBeVisible();
   await expect(page.getByRole("heading", { name: "5 ngày 4 đêm, ít chạy điểm" })).toBeVisible();
   await expect(page.getByText("Địa điểm & khách sạn")).toBeVisible();

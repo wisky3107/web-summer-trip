@@ -12,6 +12,8 @@ Show where the family is in the 5N4Đ schedule based on the device clock, with c
 4. Tap backup place IDs to jump to place cards.
 5. Read **Cần lưu ý** bullets for the upcoming stop.
 6. Expand **Chỉnh giờ thực tế** to shift the whole schedule (localStorage): actual day-1 departure, ±15/30/60 quick buttons, or “Bắt đầu … ngay bây giờ”.
+7. Tap **Gợi ý điểm tiếp theo / hiện tại trên Google** (or **Kiểm tra tình trạng đường** when driving) to open a pre-filled Google search.
+8. When driving, an inline **Giao thông cung sắp đi / đang đi** panel lists curated traffic sources (VnExpress, Maps, portals) — not live Google AI embed.
 
 ## Entry points
 
@@ -26,6 +28,8 @@ Show where the family is in the 5N4Đ schedule based on the device clock, with c
 | `src/shared/trip-schedule.ts` | Day/time blocks + backup IDs |
 | `src/shared/trip-status.ts` | Pure status logic |
 | `src/shared/trip-schedule-offset.ts` | localStorage offset + helpers |
+| `src/shared/google-suggest-query.ts` | Google search query builder |
+| `src/shared/traffic-resources.ts` | Curated traffic check links per leg |
 | `src/shared/trip-status.test.ts` | Vitest |
 
 ## Data ownership
