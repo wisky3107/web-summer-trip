@@ -3,7 +3,7 @@ import { formatDuration, getTripStatus } from "@/shared/trip-status";
 
 describe("getTripStatus", () => {
   it("reports before trip with countdown to first stop", () => {
-    const status = getTripStatus(new Date(2026, 6, 19, 20, 0));
+    const status = getTripStatus(new Date(2026, 6, 12, 20, 0));
 
     expect(status.phase).toBe("before");
     expect(status.next?.id).toBe("d1-drive-am");
@@ -12,7 +12,7 @@ describe("getTripStatus", () => {
   });
 
   it("reports during trip on day 2 nap block", () => {
-    const status = getTripStatus(new Date(2026, 6, 21, 11, 0));
+    const status = getTripStatus(new Date(2026, 6, 14, 11, 0));
 
     expect(status.phase).toBe("during");
     expect(status.current?.id).toBe("d2-nap");
@@ -21,17 +21,17 @@ describe("getTripStatus", () => {
   });
 
   it("reports after trip when past final block", () => {
-    const status = getTripStatus(new Date(2026, 6, 25, 8, 0));
+    const status = getTripStatus(new Date(2026, 6, 18, 8, 0));
 
     expect(status.phase).toBe("after");
     expect(status.next).toBeNull();
   });
 
   it("shifts schedule when offset minutes are applied", () => {
-    const duringPlanned = getTripStatus(new Date(2026, 6, 21, 10, 30));
+    const duringPlanned = getTripStatus(new Date(2026, 6, 14, 10, 30));
     expect(duringPlanned.current?.id).toBe("d2-nap");
 
-    const duringLate = getTripStatus(new Date(2026, 6, 21, 10, 30), {
+    const duringLate = getTripStatus(new Date(2026, 6, 14, 10, 30), {
       scheduleOffsetMinutes: 60,
     });
     expect(duringLate.current?.id).toBe("d2-morning");

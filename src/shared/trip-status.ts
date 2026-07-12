@@ -86,7 +86,7 @@ export function getTripStatus(
       next,
       msUntilNext: next ? next.startsAt.getTime() - now.getTime() : null,
       nextBackups: backupPlaces(next),
-      notes: next?.notes ?? ["Chuyến đi bắt đầu 20/07/2026."],
+      notes: next?.notes ?? ["Chuyến đi bắt đầu 13/07/2026."],
     };
   }
 

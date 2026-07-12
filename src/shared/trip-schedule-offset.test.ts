@@ -7,12 +7,12 @@ import {
 
 describe("trip schedule offset helpers", () => {
   it("computes offset from actual departure vs 05:30 plan", () => {
-    const actual = new Date(2026, 6, 20, 6, 15);
+    const actual = new Date(2026, 6, 13, 6, 15);
     expect(offsetFromActualDeparture(actual)).toBe(45);
   });
 
   it("aligns a stop to start now", () => {
-    const now = new Date(2026, 6, 21, 15, 0);
+    const now = new Date(2026, 6, 14, 15, 0);
     expect(offsetToAlignStopStart("d2-evening", now)).toBe(60);
   });
 

@@ -1,5 +1,5 @@
-/** Trip starts 20/07/2026 (local time, Vietnam). */
-export const TRIP_START = { year: 2026, month: 7, day: 20 } as const;
+/** Trip starts 13/07/2026 (local time, Vietnam). */
+export const TRIP_START = { year: 2026, month: 7, day: 13 } as const;
 
 export type StopKind = "drive" | "place" | "rest";
 

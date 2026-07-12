@@ -7,7 +7,7 @@ Show where the family is in the 5N4Đ schedule based on the device clock, with c
 ## User-facing behavior
 
 1. Open `/` — panel appears below the hero.
-2. See current block (drive / place / rest), or “Sắp khởi hành” before 20/07/2026 05:30.
+2. See current block (drive / place / rest), or “Sắp khởi hành” before 13/07/2026 05:30.
 3. See **Địa điểm tiếp theo** and time remaining (updates every minute).
 4. Tap backup place IDs to jump to place cards.
 5. Read **Cần lưu ý** bullets for the upcoming stop.
@@ -18,7 +18,7 @@ Show where the family is in the 5N4Đ schedule based on the device clock, with c
 ## Entry points
 
 - URL: `/` (top of page)
-- Trip start: **20/07/2026** local time
+- Trip start: **13/07/2026** local time
 
 ## Owning files
 
@@ -38,7 +38,7 @@ Schedule blocks derived from `phan-rang-da-lat-trip-plan.md` §6. Place names fr
 
 ## Invariants
 
-- Trip start date 20/07/2026 unless explicitly changed in `trip-schedule.ts`
+- Trip start date 13/07/2026 unless explicitly changed in `trip-schedule.ts`
 - Backup IDs must exist in `catalog.ts`
 
 ## Dependencies
