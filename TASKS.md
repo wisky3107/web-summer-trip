@@ -18,6 +18,7 @@
 
 | # | Date | Task | Commit |
 |---|------|------|--------|
+| 9 | 2026-07-12 | Live Map Google embed in Đang đi | _(uncommitted)_ |
 | 8 | 2026-07-12 | Live Location + OSRM ETA when Đang đi | `18f2731` |
 | 1 | 2026-07-11 | `/setup-project` + Slice 1 Next.js trip home | `cc72276` |
 | 2 | 2026-07-11 | Slice 2: places/hotels tabs + filters | `0534a3d` |

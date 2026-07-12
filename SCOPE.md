@@ -4,8 +4,8 @@
 
 ## Current session/task
 
-- **Goal (one line):** TASKS queue cleared — Live Location slice verified.
-- **Success criterion (verifiable):** `pnpm build`, geo unit tests, and live-location E2E pass.
+- **Goal (one line):** Live Map (Google embed) in Đang đi Live Location block.
+- **Success criterion (verifiable):** With GPS during trip, iframe shows directions from device → next Place; E2E asserts map.
 
 ## IN-SCOPE — only these files/areas may be edited
 

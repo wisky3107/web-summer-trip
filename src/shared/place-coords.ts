@@ -56,3 +56,15 @@ export function googleMapsEmbedUrl(query: string, coords?: [number, number]): st
   }
   return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&hl=vi&z=15&output=embed`;
 }
+
+type LatLng = { lat: number; lng: number };
+
+/** Embeddable Google Maps directions (no API key) — current position → next Place. */
+export function googleMapsDirectionsEmbedUrl(from: LatLng, to: LatLng): string {
+  return `https://maps.google.com/maps?saddr=${from.lat},${from.lng}&daddr=${to.lat},${to.lng}&hl=vi&output=embed`;
+}
+
+/** Open-in-app / new-tab directions link (fallback when embed is blocked). */
+export function googleMapsDirectionsUrl(from: LatLng, to: LatLng): string {
+  return `https://maps.google.com/maps?saddr=${from.lat},${from.lng}&daddr=${to.lat},${to.lng}&hl=vi`;
+}

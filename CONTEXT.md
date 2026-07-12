@@ -42,6 +42,10 @@ _Avoid_: Tracking, telemetry, continuous background GPS
 Estimated drive time from Live Location to the next scheduled stop, via road routing (OSRM), refreshed about every 10 seconds while GPS is available.
 _Avoid_: Arrival countdown (that’s the schedule clock), straight-line-only guess when OSRM is the chosen source
 
+**Live Map**:
+A small Google Maps embed inside the Đang đi Live Location block showing Live Location and the next Place destination (not the full day Trip Map below).
+_Avoid_: Trip Map (the Leaflet day planner), navigation app takeover
+
 ## Presentation
 
 **Map**:

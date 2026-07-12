@@ -16,9 +16,10 @@ Show where the family is in the 5N4Đ schedule based on the device clock, with c
 8. When driving, an inline **Giao thông cung sắp đi / đang đi** panel lists curated traffic sources (VnExpress, Maps, portals) — not live Google AI embed.
 9. While phase is **Đang đi**, a **Live Location** block (refresh ~10s):
    - Device GPS coordinates (after browser permission)
+   - **Live Map**: Google Maps embed (directions) from Live Location → next Place with coords; “Mở trên Google Maps” fallback link
    - **ETA** to the next Place with coords via OSRM road routing (straight-line fallback if OSRM fails)
    - **Gợi ý gần bạn**: Check-in / Check-in đường catalog places **plus** current/next Backup Place ids, deduped, sorted nearest → farthest
-   - If GPS denied/unavailable: show a plain “Cần bật định vị…” message; keep schedule backup list
+   - If GPS denied/unavailable: show a plain “Cần bật định vị…” message; keep schedule backup list; no Live Map
 
 ## Entry points
 
@@ -34,6 +35,7 @@ Show where the family is in the 5N4Đ schedule based on the device clock, with c
 | `src/shared/trip-status.ts` | Pure status logic |
 | `src/shared/trip-schedule-offset.ts` | localStorage offset + helpers |
 | `src/shared/live-trip-geo.ts` | Distance + ranked Check-in/Backup suggestions |
+| `src/shared/place-coords.ts` | Directions embed URL helpers for Live Map |
 | `src/shared/osrm-route.ts` | Road ETA for Live Location |
 | `src/shared/google-suggest-query.ts` | Google search query builder |
 | `src/shared/traffic-resources.ts` | Curated traffic check links per leg |

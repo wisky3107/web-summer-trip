@@ -9,6 +9,10 @@ import {
   type RankedPlaceSuggestion,
 } from "@/shared/live-trip-geo";
 import {
+  googleMapsDirectionsEmbedUrl,
+  googleMapsDirectionsUrl,
+} from "@/shared/place-coords";
+import {
   fetchDrivingRoute,
   formatDistanceKm,
   formatDuration as formatDriveDuration,
@@ -283,6 +287,7 @@ type LiveGeoUi = {
   permission: "pending" | "ready" | "denied" | "unavailable";
   point: GeoPoint | null;
   accuracyMeters: number | null;
+  destination: { placeId: string; coords: GeoPoint } | null;
   etaLabel: string | null;
   etaDetail: string | null;
   suggestions: RankedPlaceSuggestion[];
@@ -300,6 +305,7 @@ function LiveDuringTripPanel({
     permission: "pending",
     point: null,
     accuracyMeters: null,
+    destination: null,
     etaLabel: null,
     etaDetail: null,
     suggestions: [],
@@ -343,6 +349,7 @@ function LiveDuringTripPanel({
         permission: "ready",
         point,
         accuracyMeters,
+        destination,
         etaLabel,
         etaDetail,
         suggestions,
@@ -371,6 +378,7 @@ function LiveDuringTripPanel({
             ...prev,
             permission: "denied",
             point: null,
+            destination: null,
             suggestions: [],
             etaLabel: null,
             etaDetail: null,
@@ -390,6 +398,15 @@ function LiveDuringTripPanel({
       onLiveReadyChange(false);
     };
   }, [backupIdsKey, nextStopId, onLiveReadyChange]);
+
+  const liveMapEmbed =
+    live.point && live.destination
+      ? googleMapsDirectionsEmbedUrl(live.point, live.destination.coords)
+      : null;
+  const liveMapOpen =
+    live.point && live.destination
+      ? googleMapsDirectionsUrl(live.point, live.destination.coords)
+      : null;
 
   return (
     <div className="trip-inset-card mt-4" data-testid="live-trip-geo">
@@ -429,6 +446,32 @@ function LiveDuringTripPanel({
                 })}`
               : ""}
           </p>
+
+          {liveMapEmbed && liveMapOpen && live.destination && (
+            <div className="mt-4" data-testid="live-trip-map">
+              <p className="text-sm font-black text-slate-950">
+                Bản đồ · bạn → {live.destination.placeId}
+              </p>
+              <div className="mt-2 overflow-hidden rounded-xl border border-[var(--color-line)] bg-[#e8eef2]">
+                <iframe
+                  title={`Bản đồ từ vị trí hiện tại tới ${live.destination.placeId}`}
+                  src={liveMapEmbed}
+                  className="h-56 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+              <a
+                href={liveMapOpen}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex text-sm font-semibold text-sky-800 underline underline-offset-2"
+              >
+                Mở trên Google Maps
+              </a>
+            </div>
+          )}
 
           <div className="mt-4">
             <p className="text-sm font-black text-slate-950">ETA tới điểm tiếp theo</p>

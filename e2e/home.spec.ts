@@ -79,6 +79,10 @@ test("during trip shows live location ETA and nearby suggestions", async ({
   const live = page.getByTestId("live-trip-geo");
   await expect(live).toBeVisible();
   await expect(live.getByText("Vị trí thiết bị")).toBeVisible({ timeout: 15_000 });
+  const liveMap = page.getByTestId("live-trip-map");
+  await expect(liveMap).toBeVisible();
+  await expect(liveMap.getByTitle(/Bản đồ từ vị trí hiện tại/)).toBeVisible();
+  await expect(liveMap.getByRole("link", { name: "Mở trên Google Maps" })).toBeVisible();
   await expect(live.getByText("ETA tới điểm tiếp theo")).toBeVisible();
   await expect(live.getByText("Gợi ý gần bạn (check-in + dự phòng)")).toBeVisible();
   await expect(live.getByText("B-D11")).toBeVisible();
