@@ -4,8 +4,8 @@
 
 ## Current session/task
 
-- **Goal (one line):** TASKS queue cleared — home feature set + smoke tests in place.
-- **Success criterion (verifiable):** `pnpm build`, `pnpm test`, `pnpm test:e2e` pass.
+- **Goal (one line):** TASKS queue cleared — Live Location slice verified.
+- **Success criterion (verifiable):** `pnpm build`, geo unit tests, and live-location E2E pass.
 
 ## IN-SCOPE — only these files/areas may be edited
 

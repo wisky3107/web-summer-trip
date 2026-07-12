@@ -30,6 +30,18 @@ _Avoid_: Must-visit (as a label in code), primary attraction
 A rain or energy fallback when the priority place is unsafe, closed, or too tiring for the child.
 _Avoid_: Alternative, spare, secondary
 
+**Check-in Place**:
+A short photo/stop Place (catalog category “Check-in” or “Check-in đường”) — not a full morning block.
+_Avoid_: POI selfie spot (as a product name), Instagram place
+
+**Live Location**:
+The family’s current GPS position from the phone browser, used only while the trip phase is “during” (Đang đi).
+_Avoid_: Tracking, telemetry, continuous background GPS
+
+**ETA**:
+Estimated drive time from Live Location to the next scheduled stop, via road routing (OSRM), refreshed about every 10 seconds while GPS is available.
+_Avoid_: Arrival countdown (that’s the schedule clock), straight-line-only guess when OSRM is the chosen source
+
 ## Presentation
 
 **Map**:

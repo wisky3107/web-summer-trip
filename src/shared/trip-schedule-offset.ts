@@ -61,7 +61,8 @@ export function offsetToAlignStopStart(stopId: string, now: Date): number | null
   const stop = scheduleStops.find((item) => item.id === stopId);
   if (!stop) return null;
   const plannedStart = stopInstant(tripStart, stop, "start");
-  return Math.round((now.getTime() - plannedStart.getTime()) / 60_000);
+  // Floor so the shifted start is at or before `now` (avoids staying in "before" by a few seconds).
+  return Math.floor((now.getTime() - plannedStart.getTime()) / 60_000);
 }
 
 export function formatOffsetLabel(minutes: number): string {

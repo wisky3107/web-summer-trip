@@ -3,6 +3,17 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { LinkedItineraryText } from "@/features/itinerary/LinkedItineraryText";
 import {
+  findNextPlaceDestination,
+  rankNearbySuggestions,
+  type GeoPoint,
+  type RankedPlaceSuggestion,
+} from "@/shared/live-trip-geo";
+import {
+  fetchDrivingRoute,
+  formatDistanceKm,
+  formatDuration as formatDriveDuration,
+} from "@/shared/osrm-route";
+import {
   addScheduleOffsetMinutes,
   departureFromOffset,
   formatOffsetLabel,
@@ -19,6 +30,7 @@ import {
   formatDuration,
   getTripStatus,
   statusHeadline,
+  type TripStatus,
 } from "@/shared/trip-status";
 import { buildNextStopGoogleSuggest, googleSuggestLabel } from "@/shared/google-suggest-query";
 import { getTrafficResourcesForDrive } from "@/shared/traffic-resources";
@@ -26,6 +38,8 @@ import type { ScheduleStop } from "@/shared/trip-schedule";
 
 const shiftButtonClass =
   "rounded-md border border-[var(--color-line)] bg-white px-3 py-2 text-sm font-semibold text-[var(--color-ink)] hover:border-[#c5dfd0] hover:bg-[#f6fbf8]";
+
+const LIVE_GEO_INTERVAL_MS = 10_000;
 
 export function TripStatusPanel() {
   const offsetMinutes = useSyncExternalStore(
@@ -35,6 +49,7 @@ export function TripStatusPanel() {
   );
 
   const [now, setNow] = useState(() => new Date());
+  const [liveGeoActive, setLiveGeoActive] = useState(false);
 
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -166,7 +181,11 @@ export function TripStatusPanel() {
         </div>
       )}
 
-      {status.nextBackups.length > 0 && (
+      {status.phase === "during" && (
+        <LiveDuringTripPanel status={status} onLiveReadyChange={setLiveGeoActive} />
+      )}
+
+      {status.nextBackups.length > 0 && !liveGeoActive && (
         <div className="mt-4">
           <p className="text-sm font-black text-slate-950">Dự phòng cho điểm tiếp theo</p>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -257,6 +276,207 @@ export function TripStatusPanel() {
         </div>
       </details>
     </section>
+  );
+}
+
+type LiveGeoUi = {
+  permission: "pending" | "ready" | "denied" | "unavailable";
+  point: GeoPoint | null;
+  accuracyMeters: number | null;
+  etaLabel: string | null;
+  etaDetail: string | null;
+  suggestions: RankedPlaceSuggestion[];
+  updatedAt: Date | null;
+};
+
+function LiveDuringTripPanel({
+  status,
+  onLiveReadyChange,
+}: {
+  status: TripStatus;
+  onLiveReadyChange: (ready: boolean) => void;
+}) {
+  const [live, setLive] = useState<LiveGeoUi>({
+    permission: "pending",
+    point: null,
+    accuracyMeters: null,
+    etaLabel: null,
+    etaDetail: null,
+    suggestions: [],
+    updatedAt: null,
+  });
+
+  const nextStopId = status.next?.id ?? null;
+  const backupIdsKey = [
+    ...(status.current?.backupPlaceIds ?? []),
+    ...(status.next?.backupPlaceIds ?? []),
+  ].join(",");
+
+  useEffect(() => {
+    let cancelled = false;
+    let timer: number | undefined;
+    const backupIds = backupIdsKey.length === 0 ? [] : backupIdsKey.split(",");
+
+    async function refreshFromPoint(point: GeoPoint, accuracyMeters: number | null) {
+      const destination = findNextPlaceDestination(nextStopId);
+      let etaLabel: string | null = null;
+      let etaDetail: string | null = null;
+
+      if (destination) {
+        const route = await fetchDrivingRoute([
+          [point.lat, point.lng],
+          [destination.coords.lat, destination.coords.lng],
+        ]);
+        if (cancelled) return;
+        etaLabel = formatDriveDuration(route.durationSeconds);
+        const sourceNote =
+          route.source === "osrm" ? "theo đường OSRM" : "ước lượng đường chim bay";
+        etaDetail = `${formatDistanceKm(route.distanceMeters)} · ${sourceNote} · tới ${destination.placeId}`;
+      } else {
+        etaDetail = "Chưa có tọa độ điểm tiếp theo để tính ETA";
+      }
+
+      const suggestions = rankNearbySuggestions(point, backupIds);
+      if (cancelled) return;
+
+      setLive({
+        permission: "ready",
+        point,
+        accuracyMeters,
+        etaLabel,
+        etaDetail,
+        suggestions,
+        updatedAt: new Date(),
+      });
+      onLiveReadyChange(true);
+    }
+
+    function readPosition() {
+      if (!navigator.geolocation) {
+        setLive((prev) => ({ ...prev, permission: "unavailable" }));
+        onLiveReadyChange(false);
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          void refreshFromPoint(
+            { lat: position.coords.latitude, lng: position.coords.longitude },
+            position.coords.accuracy,
+          );
+        },
+        () => {
+          if (cancelled) return;
+          setLive((prev) => ({
+            ...prev,
+            permission: "denied",
+            point: null,
+            suggestions: [],
+            etaLabel: null,
+            etaDetail: null,
+          }));
+          onLiveReadyChange(false);
+        },
+        { enableHighAccuracy: true, maximumAge: 5_000, timeout: 8_000 },
+      );
+    }
+
+    readPosition();
+    timer = window.setInterval(readPosition, LIVE_GEO_INTERVAL_MS);
+
+    return () => {
+      cancelled = true;
+      if (timer != null) window.clearInterval(timer);
+      onLiveReadyChange(false);
+    };
+  }, [backupIdsKey, nextStopId, onLiveReadyChange]);
+
+  return (
+    <div className="trip-inset-card mt-4" data-testid="live-trip-geo">
+      <p className="trip-kicker text-[var(--color-ocean-deep)]">Live Location · cập nhật ~10s</p>
+
+      {live.permission === "pending" && (
+        <p className="mt-2 text-sm text-slate-600">Đang xin quyền định vị…</p>
+      )}
+
+      {live.permission === "unavailable" && (
+        <p className="mt-2 text-sm text-amber-800">
+          Trình duyệt không hỗ trợ định vị trên thiết bị này.
+        </p>
+      )}
+
+      {live.permission === "denied" && (
+        <p className="mt-2 text-sm text-amber-800">
+          Cần bật định vị trong trình duyệt để xem ETA và gợi ý gần bạn.
+        </p>
+      )}
+
+      {live.permission === "ready" && live.point && (
+        <>
+          <p className="mt-2 font-display text-lg font-semibold text-[var(--color-ink)]">
+            {live.point.lat.toFixed(5)}, {live.point.lng.toFixed(5)}
+          </p>
+          <p className="text-sm text-slate-600">
+            Vị trí thiết bị
+            {live.accuracyMeters != null
+              ? ` · sai số ~${Math.round(live.accuracyMeters)} m`
+              : ""}
+            {live.updatedAt
+              ? ` · ${live.updatedAt.toLocaleTimeString("vi-VN", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                })}`
+              : ""}
+          </p>
+
+          <div className="mt-4">
+            <p className="text-sm font-black text-slate-950">ETA tới điểm tiếp theo</p>
+            {live.etaLabel ? (
+              <>
+                <p className="mt-1 font-display text-2xl font-semibold tabular-nums text-[var(--color-forest-deep)]">
+                  ~{live.etaLabel}
+                </p>
+                {live.etaDetail && (
+                  <p className="text-sm text-slate-600">{live.etaDetail}</p>
+                )}
+              </>
+            ) : (
+              <p className="mt-1 text-sm text-slate-600">{live.etaDetail}</p>
+            )}
+          </div>
+
+          {live.suggestions.length > 0 && (
+            <div className="mt-4">
+              <p className="text-sm font-black text-slate-950">
+                Gợi ý gần bạn (check-in + dự phòng)
+              </p>
+              <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                {live.suggestions.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#place-${item.id}`}
+                      className="flex items-baseline justify-between gap-2 rounded-xl border border-slate-100 bg-white px-3 py-2 text-sm hover:border-emerald-200"
+                    >
+                      <span>
+                        <span className="font-black text-emerald-700">{item.id}</span>{" "}
+                        <span className="text-slate-700">{item.name}</span>
+                        <span className="mt-0.5 block text-xs text-slate-500">
+                          {item.kind === "checkin" ? "Check-in" : "Dự phòng"}
+                        </span>
+                      </span>
+                      <span className="shrink-0 tabular-nums text-xs font-semibold text-slate-600">
+                        {formatDistanceKm(item.distanceMeters)}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      )}
+    </div>
   );
 }
 

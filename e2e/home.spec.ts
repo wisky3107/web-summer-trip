@@ -62,3 +62,24 @@ test("day 1 tips link to mid-route stop Cà Ná", async ({ page }) => {
   await expect(page.locator("#place-B-P9")).toBeVisible();
   await expect(page.locator("#place-B-P9")).toContainText("Cà Ná");
 });
+
+test("during trip shows live location ETA and nearby suggestions", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 11.5908, longitude: 109.0207 });
+
+  await page.goto("/");
+
+  await page.getByText("Chỉnh giờ thực tế (trễ / sớm hơn lịch)").click();
+  await page.getByRole("button", { name: /Bắt đầu/ }).click();
+  await expect(page.getByText("Đang đi", { exact: true })).toBeVisible();
+
+  const live = page.getByTestId("live-trip-geo");
+  await expect(live).toBeVisible();
+  await expect(live.getByText("Vị trí thiết bị")).toBeVisible({ timeout: 15_000 });
+  await expect(live.getByText("ETA tới điểm tiếp theo")).toBeVisible();
+  await expect(live.getByText("Gợi ý gần bạn (check-in + dự phòng)")).toBeVisible();
+  await expect(live.getByText("B-D11")).toBeVisible();
+});

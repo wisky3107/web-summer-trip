@@ -16,6 +16,12 @@ describe("trip schedule offset helpers", () => {
     expect(offsetToAlignStopStart("d2-evening", now)).toBe(60);
   });
 
+  it("floors partial minutes so start-now enters the during phase", () => {
+    // 30s after a whole-minute boundary vs planned start → floor keeps us inside the stop
+    const now = new Date(2026, 6, 14, 15, 0, 30);
+    expect(offsetToAlignStopStart("d2-evening", now)).toBe(60);
+  });
+
   it("formats offset labels in Vietnamese", () => {
     expect(formatOffsetLabel(0)).toBe("Lịch gốc");
     expect(formatOffsetLabel(45)).toBe("Lịch +45 phút");

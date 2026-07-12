@@ -30,6 +30,10 @@ shared       → (nothing)
 | osrmRoute | shared | Driving path + leg km/time (OSRM) | `fetchDrivingRoute` | — |
 | checklistData | shared | Checklist groups + storage key helper | `checklistGroups` | — |
 | linkify | shared | Split itinerary text into linked parts | `linkifyItineraryText` | catalog |
+| TripStatusPanel | features | Live trip status + countdown + Live Location | `TripStatusPanel` | shared |
+| liveTripGeo | shared | GPS distance + ranked Check-in/Backup suggestions | `rankNearbySuggestions`, `findNextPlaceDestination` | catalog, placeCoords, trip-schedule |
+| tripStatus | shared | Pure schedule phase / next-stop logic | `getTripStatus`, `statusHeadline` | catalog, trip-schedule |
+| tripSchedule | shared | Day/time blocks for live status | `scheduleStops`, `tripStartDate` | — |
 
 ## Cross-module communication
 
