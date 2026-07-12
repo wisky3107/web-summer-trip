@@ -4,7 +4,7 @@ test("home page shows core trip sections", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: "Phan Rang + Đà Lạt" })).toBeVisible();
-  await expect(page.getByText("Trạng thái chuyến đi · 20/07/2026")).toBeVisible();
+  await expect(page.getByText("Trạng thái chuyến đi · 13/07/2026")).toBeVisible();
   await expect(page.getByText("Chỉnh giờ thực tế (trễ / sớm hơn lịch)")).toBeVisible();
   await expect(page.getByRole("link", { name: "Kiểm tra cung đường sắp đi trên Google" })).toBeVisible();
   await expect(page.getByText("Cổng thông tin giao thông TP.HCM")).toBeVisible();
@@ -31,4 +31,24 @@ test("itinerary place id jumps to place card", async ({ page }) => {
   await page.getByRole("link", { name: "P2", exact: true }).first().click();
   await expect(page.locator("#place-P2")).toBeVisible();
   await expect(page.locator("#place-P2")).toContainText("Đồng cừu An Hòa");
+});
+
+test("day tips stay collapsed until opened, then link to new place cards", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const day2 = page.locator("#itinerary article").filter({ hasText: "Ngày 2" });
+  const tips = day2.locator("details");
+  await expect(tips).toBeVisible();
+  await expect(tips).not.toHaveAttribute("open", "");
+  await expect(day2.getByText("Hang Rái chỉ là dự phòng")).toBeHidden();
+
+  await tips.locator("summary").click();
+  await expect(tips).toHaveAttribute("open", "");
+  await expect(day2.getByText("Hang Rái chỉ là dự phòng")).toBeVisible();
+
+  await day2.getByRole("link", { name: "B-P6", exact: true }).first().click();
+  await expect(page.locator("#place-B-P6")).toBeVisible();
+  await expect(page.locator("#place-B-P6")).toContainText("Điện gió Đầm Nại");
 });

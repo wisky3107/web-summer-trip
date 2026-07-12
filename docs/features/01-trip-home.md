@@ -8,7 +8,7 @@ Single public page at `/` showing the family trip plan: hero, route overview, Ju
 
 1. Open `/`.
 2. Scroll mobile-first sections in Vietnamese, or use the sticky **section nav** below the hero to jump to Trạng thái, Cung đường, Bản đồ, Lịch trình, Địa điểm, Checklist, etc.
-3. Read day blocks and priority/backup summaries (no filters yet — Slice 2).
+3. Read day blocks (Sáng / Trưa / Chiều) and open **Gợi ý** under each day when needed; tap Place IDs to jump to cards.
 
 ## Entry points
 

@@ -1,4 +1,5 @@
 import { TripChecklist } from "@/features/checklist/TripChecklist";
+import { DayTips } from "@/features/itinerary/DayTips";
 import { LinkedItineraryText } from "@/features/itinerary/LinkedItineraryText";
 import { TripMap } from "@/features/map/TripMap";
 import { TripSectionNav } from "@/features/nav/TripSectionNav";
@@ -8,7 +9,6 @@ import {
   itinerary,
   roadRisks,
   routeOverview,
-  verificationHighlights,
   weatherCards,
 } from "@/shared/trip-data";
 
@@ -71,20 +71,6 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="trip-section">
-        <SectionHeading kicker="Verify 11/07/2026" title="Điểm đã kiểm tra lại" />
-        <div className="mt-4 grid gap-3 sm:grid-cols-[1.05fr_0.95fr]">
-          {verificationHighlights.map((item) => (
-            <article key={item.title} className="trip-inset-card">
-              <h3 className="font-display text-lg font-semibold text-[var(--color-ink)]">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-[var(--color-ink-muted)]">{item.summary}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section id="itinerary" className="trip-section">
         <SectionHeading kicker="Lịch trình" title="5 ngày 4 đêm, ít chạy điểm" />
         <div className="mt-5 grid gap-4">
@@ -103,6 +89,7 @@ export default function Home() {
                 <InfoRow label="Trưa" value={day.noon} />
                 <InfoRow label="Chiều/tối" value={day.evening} />
               </dl>
+              <DayTips tips={day.tips} />
             </article>
           ))}
         </div>
