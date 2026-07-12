@@ -50,9 +50,11 @@ export const itinerary: ItineraryDay[] = [
     noon: "Ăn và nghỉ trên đường.",
     evening: "P1 Ninh Chữ tắm biển nhẹ · Ăn hải sản · Nhận phòng H-P1/H-P2",
     tips: [
-      "Tối đa tắm biển nhẹ lúc chiều mát; tránh nắng trưa còn sót trên đường.",
-      "Nếu còn sức sau ăn tối: đi bộ ngắn B-P7 Bờ kè Đông Hải ngắm biển, không thêm điểm xa.",
-      "Giữ tối giản — bé vừa ngồi xe dài, ưu tiên nhận phòng và ngủ sớm.",
+      "Hai lộ trình: cao tốc (nhanh, nghỉ trạm Km47 Phan Thiết - Dầu Giây / Km205 Vĩnh Hảo - Phan Thiết) hoặc rẽ ven biển (chậm, nhiều ảnh).",
+      "Giữa đường chỉ chọn tối đa 1 điểm ảnh: B-P9 Cà Ná (gần nhất trên đường vào Phan Rang) - hoặc B-P10 Bàu Trắng / B-P11 Cổ Thạch nếu chịu lệch lịch khoảng 1-2 giờ.",
+      "Không nhồi Mũi Né + Bàu Trắng + Cổ Thạch cùng Ngày 1 với bé 4 tuổi; giữ sức cho P1 Ninh Chữ chiều.",
+      "Đổ xăng trước khi vào cao tốc - một số trạm xăng trên tuyến chưa ổn định.",
+      "Tối: tắm biển nhẹ P1; nếu còn sức đi bộ ngắn B-P7 Bờ kè Đông Hải. Ưu tiên nhận phòng sớm.",
     ],
   },
   {
@@ -62,10 +64,10 @@ export const itinerary: ItineraryDay[] = [
     noon: "Về khách sạn nghỉ trưa bắt buộc.",
     evening: "P4 Vĩnh Hy nếu biển êm · hoặc B-P1 Hang Rái · hoặc P5 Tháp Po Klong Garai",
     tips: [
-      "P4 Vĩnh Hy vẫn đáng ưu tiên nếu gió/sóng êm — kiểm tra trước khi đặt tàu kính.",
+      "P4 Vĩnh Hy vẫn đáng ưu tiên nếu gió/sóng êm - kiểm tra trước khi đặt tàu kính.",
       "B-P1 Hang Rái chỉ là dự phòng: đá trơn, mép nguy hiểm với bé 4 tuổi, không xếp làm điểm chính.",
       "Muốn check-in gần phố thay vì đi xa: B-P8 Vườn chà là (buổi sáng/chiều mát) hoặc B-P6 Điện gió Đầm Nại lúc chiều.",
-      "Chiều tối nhẹ trong thành phố: B-P7 Bờ kè Đông Hải — đi bộ, hoàng hôn, cafe ven kè.",
+      "Chiều tối nhẹ trong thành phố: B-P7 Bờ kè Đông Hải - đi bộ, hoàng hôn, cafe ven kè.",
       "Giữ tối đa 2–3 điểm cả ngày; nếu đã đi P2+P3 sáng thì chiều chỉ chọn một trong P4 / P5 / B-P6.",
     ],
   },
@@ -77,7 +79,7 @@ export const itinerary: ItineraryDay[] = [
     evening: "D4 Quảng trường Lâm Viên / Hồ Xuân Hương nếu trời khô.",
     tips: [
       "Xuất phát ban ngày; tránh đèo Ngoạn Mục sau 16h khi mưa.",
-      "Không nhồi thêm điểm Phan Rang buổi sáng — ưu tiên giữ sức cho đèo.",
+      "Không nhồi thêm điểm Phan Rang buổi sáng - ưu tiên giữ sức cho đèo.",
       "Tới Đà Lạt: nhận phòng nghỉ trước; D4 chỉ đi nếu trời khô và bé còn khỏe.",
     ],
   },
@@ -88,7 +90,7 @@ export const itinerary: ItineraryDay[] = [
     noon: "Về khách sạn nghỉ, giữ sức cho ngày về.",
     evening: "B-D4 Dalat Wonderland nếu mưa lớn · hoặc B-D1 C'KidZone nếu cần trong nhà",
     tips: [
-      "D1 ZooDoo xa hơn tưởng (~34–35 km) — đặt slot buổi sáng, không chạy thêm điểm xa cùng buổi.",
+      "D1 ZooDoo xa hơn tưởng (~34–35 km) - đặt slot buổi sáng, không chạy thêm điểm xa cùng buổi.",
       "B-D4 Dalat Wonderland mạnh khi mưa: có khu trong nhà, hợp thay chiều nếu mưa lớn.",
       "Nếu năng lượng thấp: chỉ chọn một nông trại sáng + nghỉ trưa dài, bỏ ghép D3.",
     ],
@@ -101,7 +103,7 @@ export const itinerary: ItineraryDay[] = [
     evening: "Về nhà, giữ lịch nhẹ vì bé đã mệt tích lũy.",
     tips: [
       "Xuất phát sớm để xuống đèo Bảo Lộc ban ngày; giữ khoảng cách với xe tải.",
-      "Không chen điểm vui chơi sáng — ưu tiên đường về an toàn.",
+      "Không chen điểm vui chơi sáng - ưu tiên đường về an toàn.",
       "Chuẩn bị snack / túi say xe; nghỉ ngắn giữa đường nếu bé mệt.",
     ],
   },

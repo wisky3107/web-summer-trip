@@ -52,3 +52,13 @@ test("day tips stay collapsed until opened, then link to new place cards", async
   await expect(page.locator("#place-B-P6")).toBeVisible();
   await expect(page.locator("#place-B-P6")).toContainText("Điện gió Đầm Nại");
 });
+
+test("day 1 tips link to mid-route stop Cà Ná", async ({ page }) => {
+  await page.goto("/");
+
+  const day1 = page.locator("#itinerary article").filter({ hasText: "Ngày 1" });
+  await day1.locator("details summary").click();
+  await day1.getByRole("link", { name: "B-P9", exact: true }).first().click();
+  await expect(page.locator("#place-B-P9")).toBeVisible();
+  await expect(page.locator("#place-B-P9")).toContainText("Cà Ná");
+});
