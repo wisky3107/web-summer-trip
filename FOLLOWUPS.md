@@ -11,6 +11,7 @@
 | 4 | 2026-07-11 | Set up GitHub Actions workflow (lint + test + typecheck) | — | med | open |
 | 5 | 2026-07-11 | Commit uncommitted static HTML changes before Next.js migration | `index.html`, `phan-rang-da-lat-trip-plan.html` | med | open |
 | 6 | 2026-07-11 | Real-time weather API integration for rain backup suggestions | — | low | open |
+| 7 | 2026-07-12 | Consider Lạc Tiên Giới as optional Đà Lạt check-in card (skipped for family distance/energy vs Cổng Trời + Thung Lũng Tình Yêu + Samten) | `catalog.ts` | low | open |
 
 ## How to use
 

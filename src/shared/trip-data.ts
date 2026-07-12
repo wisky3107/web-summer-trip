@@ -80,19 +80,22 @@ export const itinerary: ItineraryDay[] = [
     tips: [
       "Xuất phát ban ngày; tránh đèo Ngoạn Mục sau 16h khi mưa.",
       "Không nhồi thêm điểm Phan Rang buổi sáng - ưu tiên giữ sức cho đèo.",
-      "Tới Đà Lạt: nhận phòng nghỉ trước; D4 chỉ đi nếu trời khô và bé còn khỏe.",
+      "Giữa đèo: nghỉ ngắn B-D11 Trạm dừng Ngoạn Mục (view + nước) - đậu sát lề, không đứng giữa cua.",
+      "Tới Đà Lạt: nhận phòng nghỉ trước; nếu trời khô và bé còn khỏe → D4 hoặc B-D9 Thung Lũng Tình Yêu ngắn (không cả hai).",
     ],
   },
   {
     day: "Ngày 4",
     title: "Đà Lạt cho bé",
-    morning: "D1 ZooDoo hoặc D2 Puppy Farm/Chika · có thể ghép D3 Vườn dâu",
+    morning: "D1 ZooDoo hoặc D2 Puppy Farm/Mongo · có thể ghép D3 Vườn dâu",
     noon: "Về khách sạn nghỉ, giữ sức cho ngày về.",
     evening: "B-D4 Dalat Wonderland nếu mưa lớn · hoặc B-D1 C'KidZone nếu cần trong nhà",
     tips: [
-      "D1 ZooDoo xa hơn tưởng (~34–35 km) - đặt slot buổi sáng, không chạy thêm điểm xa cùng buổi.",
-      "B-D4 Dalat Wonderland mạnh khi mưa: có khu trong nhà, hợp thay chiều nếu mưa lớn.",
-      "Nếu năng lượng thấp: chỉ chọn một nông trại sáng + nghỉ trưa dài, bỏ ghép D3.",
+      "D1 ZooDoo xa (~34–35 km) - đặt slot sáng, không chạy thêm điểm xa cùng buổi.",
+      "Muốn săn mây / check-in thay farm: B-D8 Cổng Trời sáng sớm (áo ấm) - hoặc B-D10 Samten Hills như một điểm chính cả sáng (xa ~30–35 km, không ghép ZooDoo).",
+      "D2 Puppy Farm/Mongo Land: chọn Mongo nếu bé thích chơi; Puppy/Chika nếu muốn gần và nhẹ hơn.",
+      "B-D4 Dalat Wonderland mạnh khi mưa: khu trong nhà, hợp thay chiều nếu mưa lớn.",
+      "Nếu năng lượng thấp: một nông trại sáng + nghỉ trưa dài, bỏ ghép D3 và bỏ check-in thêm.",
     ],
   },
   {
@@ -103,8 +106,10 @@ export const itinerary: ItineraryDay[] = [
     evening: "Về nhà, giữ lịch nhẹ vì bé đã mệt tích lũy.",
     tips: [
       "Xuất phát sớm để xuống đèo Bảo Lộc ban ngày; giữ khoảng cách với xe tải.",
-      "Không chen điểm vui chơi sáng - ưu tiên đường về an toàn.",
-      "Chuẩn bị snack / túi say xe; nghỉ ngắn giữa đường nếu bé mệt.",
+      "Giữa đường chỉ chọn 1 điểm nghỉ/ảnh: B-D12 Madagui (bé chạy nhẹ) hoặc B-D13 Tâm Châu Bảo Lộc (đồi chè + trà) - không nhồi cả hai.",
+      "Không dừng lung tung trên đèo Bảo Lộc (cua gắt, xe tải); chỉ pullout có chỗ đậu nếu trời khô.",
+      "Không chen điểm vui chơi sáng ở Đà Lạt - ưu tiên đường về an toàn.",
+      "Chuẩn bị snack / túi say xe; nghỉ ngắn nếu bé mệt.",
     ],
   },
 ];

@@ -11,12 +11,16 @@ Browse **Place** and lodging cards with priority/backup and region filters. Sour
 3. Filter: Tất cả · Ưu tiên · Dự phòng · Phan Rang · Đà Lạt.
 4. Open Google Maps or review search for each card.
 
+Đà Lạt backup check-in (mùa mưa / hot gần đây): `B-D8` Cổng Trời, `B-D9` Thung Lũng Tình Yêu, `B-D10` Samten Hills.
+Check-in trên cung đường: `B-D11` Ngoạn Mục (Ngày 3), `B-D12` Madagui + `B-D13` Tâm Châu (Ngày 5).
+
 ## Owning files
 
 | File | Role |
 |------|------|
 | `src/features/places/PlacesHotelsBrowser.tsx` | Client tabs + filters + cards |
 | `src/shared/catalog.ts` | Typed `places`, `hotels`, `hotelCombos` |
+| `src/shared/place-coords.ts` | Lat/lng for photos + map |
 
 ## Not in this slice
 

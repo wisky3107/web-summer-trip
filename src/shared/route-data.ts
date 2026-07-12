@@ -25,13 +25,21 @@ export const dayRoutes = [
     title: "Phan Rang: cừu · nho · Vĩnh Hy/Tháp Chàm",
     ids: ["H-P1", "P2", "P3", "P4", "P5"],
   },
-  { day: 3, title: "Phan Rang → Đà Lạt", ids: ["H-P1", "NgoanMuc", "H-D1", "D4"] },
+  {
+    day: 3,
+    title: "Phan Rang → Đà Lạt",
+    ids: ["H-P1", "NgoanMuc", "B-D11", "H-D1", "D4", "B-D9"],
+  },
   {
     day: 4,
     title: "Đà Lạt cho bé",
-    ids: ["H-D1", "D1", "D2", "D3", "B-D4", "B-D1"],
+    ids: ["H-D1", "D1", "D2", "D3", "B-D8", "B-D4", "B-D1"],
   },
-  { day: 5, title: "Đà Lạt → TP.HCM", ids: ["H-D1", "BaoLoc", "HCM"] },
+  {
+    day: 5,
+    title: "Đà Lạt → TP.HCM",
+    ids: ["H-D1", "B-D13", "BaoLoc", "B-D12", "HCM"],
+  },
 ] as const;
 
 const waypoints: Record<string, Omit<RoutePoint, "kind" | "anchor">> = {

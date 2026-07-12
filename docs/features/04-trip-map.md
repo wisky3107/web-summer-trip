@@ -12,6 +12,8 @@ Interactive **Map** for the Trip Plan: pick a Day, toggle Place/Hotel/waypoint m
 4. See **km + drive time** for each leg and the day total (from OSRM).
 5. Popup links to Google Maps and in-page place/hotel cards when available.
 
+Ngày 3 includes `B-D11` (Ngoạn Mục) and optional `B-D9`. Ngày 4 includes `B-D8`. Ngày 5 includes `B-D13` (Tâm Châu) and `B-D12` (Madagui) around the Bảo Lộc waypoint. `B-D10` Samten Hills stays in the catalog (too far for the default Day 4 driving path).
+
 ## Owning files
 
 | File | Role |

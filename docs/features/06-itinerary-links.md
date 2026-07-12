@@ -23,4 +23,4 @@ Each Day also has a collapsed **Gợi ý** block (verify notes + check-in option
 | `src/features/itinerary/DayTips.tsx` | Collapsed tips (`<details>`) |
 | `src/features/places/PlacesHotelsBrowser.tsx` | Hash → tab sync |
 | `src/shared/trip-data.ts` | Itinerary copy + `tips[]` |
-| `src/shared/catalog.ts` | Place cards (incl. B-P6/7/8, B-D8/9/10 check-in) |
+| `src/shared/catalog.ts` | Place cards (incl. B-P6–11, B-D8–13 check-in / đường) |
